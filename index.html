@@ -68,8 +68,11 @@ h1{font-size:clamp(30px,4.6vw,48px);line-height:1.06;letter-spacing:-.03em;font-
 .points li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
 .points li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--orange) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
 
-.hero-picker{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px}
-.hero-picker-label{font-size:14px;font-weight:700;color:var(--navy-ink)}
+.hero-picker{display:grid;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 22px;box-shadow:0 10px 24px -18px rgba(23,27,77,.25)}
+.hero-picker-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.hero-picker-label{font-size:13.5px;font-weight:700;color:var(--navy-ink)}
+.hero-picker-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hero-select{width:auto;min-width:230px;padding:9px 12px;font-size:14.5px;font-weight:600;border-radius:10px}
 .hero-picker .step{background:var(--white)}
 
 .buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
@@ -90,8 +93,9 @@ h1{font-size:clamp(30px,4.6vw,48px);line-height:1.06;letter-spacing:-.03em;font-
 .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
 
 .stage{position:relative;aspect-ratio:1;display:grid;place-items:center}
-.stage::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff 0%,#f5f7ff 100%);box-shadow:0 32px 64px -28px rgba(39,46,128,.35),0 0 0 8px rgba(255,255,255,.7)}
-.stage img{position:relative;width:82%;max-height:88%;object-fit:contain;border-radius:20px;filter:drop-shadow(0 20px 24px rgba(23,27,77,.2));transition:transform .3s ease}
+.stage::before{content:"";position:absolute;inset:5%;border-radius:32px;background:linear-gradient(160deg,#ffffff 0%,#eef1fc 100%);border:1px solid #d7dcf0;box-shadow:0 28px 56px -24px rgba(23,27,77,.28)}
+.stage-frame{position:relative;z-index:1;width:82%;aspect-ratio:1;padding:14px;border-radius:24px;background:#fff;border:1px solid #e2e6f3;box-shadow:0 18px 36px -18px rgba(23,27,77,.22);overflow:hidden;display:grid;place-items:center}
+.stage img{width:100%;height:100%;object-fit:cover;border-radius:16px;transition:transform .35s ease}
 .stage:hover img{transform:scale(1.03)}
 
 .facts{background:var(--navy-ink);color:#fff}
@@ -210,7 +214,7 @@ footer img{height:54px;width:auto}
 footer a{color:var(--navy);font-weight:600}
 
 /* кошик */
-dialog{border:0;padding:0;margin:0 0 0 auto;height:100%;max-height:none;max-width:100%;width:min(460px,100%);background:var(--white);color:var(--ink);box-shadow:-20px 0 60px rgba(23,27,77,.25)}
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100%;max-height:none;max-width:100%;width:min(480px,100%);background:var(--white);color:var(--ink);box-shadow:-20px 0 60px rgba(23,27,77,.25)}
 dialog[open]{animation:slide .25s ease-out}
 dialog::backdrop{background:rgba(23,27,77,.45)}
 @keyframes slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
@@ -220,12 +224,14 @@ dialog::backdrop{background:rgba(23,27,77,.45)}
 .x{border:0;background:transparent;font-size:28px;line-height:1;color:var(--muted);width:40px;height:40px;border-radius:10px}
 .x:hover{background:var(--tint)}
 .dlg .body{flex:1;overflow:auto;padding:8px 22px 22px}
-.li{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.li{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
 .li img{width:56px;height:56px;object-fit:contain;background:var(--paper);border-radius:10px;padding:4px}
 .li b{display:block;font-size:14.5px;line-height:1.3}
-.li .step{margin-top:6px;min-width:96px}
+.li-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.li-select{width:auto;max-width:100%;padding:6px 10px;font-size:13.5px;font-weight:600;border-radius:8px}
+.li .step{min-width:96px}
 .li .step button{height:30px;width:30px}
-.li .sum{font-weight:800;white-space:nowrap}
+.li .sum{font-weight:800;white-space:nowrap;padding-top:2px}
 .total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;padding:16px 0 4px}
 form{display:grid;gap:12px;margin-top:14px}
 label{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:var(--muted)}
@@ -353,8 +359,10 @@ textarea{resize:vertical;min-height:64px}
 @media(max-width:860px){
   .nav{display:none}
   .cartbtn{margin-left:auto}
-  .hero .wrap{grid-template-columns:1fr;gap:12px;padding-top:28px;padding-bottom:44px}
+  .hero .wrap{grid-template-columns:1fr;gap:16px;padding-top:28px;padding-bottom:44px}
   .stage{order:-1;max-width:320px;margin:0 auto}
+  .stage-frame{width:86%;padding:10px;border-radius:20px}
+  .hero-select{width:100%;min-width:0}
   .price .now{font-size:34px}
   .old{font-size:19px}
   .facts .wrap{grid-template-columns:1fr;gap:10px}
@@ -417,10 +425,10 @@ textarea{resize:vertical;min-height:64px}
         <div class="buy">
           <div class="price-box" id="mPrice"></div>
           <button class="btn" type="button" id="mBuy">Замовити зі знижкою</button>
-          <a class="btn ghost" href="#extras">Усі кольори та знижки</a>
+          <a class="btn ghost" href="#extras">Усі моделі та знижки</a>
         </div>
       </div>
-      <div class="stage"><img id="mImg" alt=""></div>
+      <div class="stage"><div class="stage-frame"><img id="mImg" alt=""></div></div>
     </div>
   </div>
 
@@ -462,7 +470,7 @@ textarea{resize:vertical;min-height:64px}
     <div class="wrap">
       <h2>Як замовити</h2>
       <ol class="steps">
-        <li><h3>Оберіть товари і кількість</h3><p>Натисніть «Замовити зі знижкою» або «Додати» й задайте потрібну кількість по кожній позиції.</p></li>
+        <li><h3>Оберіть модель і кількість</h3><p>Натисніть «Замовити зі знижкою» або «Додати» й задайте потрібний варіант і кількість.</p></li>
         <li><h3>Залиште дані для доставки</h3><p>Ім’я, телефон, місто, пошту та номер відділення або індекс.</p></li>
         <li><h3>Підтвердіть і отримайте</h3><p>Ми зв’яжемося, підтвердимо замовлення й відправимо обраною поштою.</p></li>
       </ol>
@@ -511,9 +519,9 @@ const CONFIG = {
 
 /* Ціни в грн — актуальні ціни зі знижкою та старі ціни (oldPrice). Усі позиції продаються поштучно. */
 const PRODUCTS = [
-  { id:'b20-225w-line', name:'Baseus 20 000 мА·год, 22,5 Вт (3 кольори: чорний Lightning, інші USB-C)', short:'Baseus 20 000 (22,5 Вт)', price:1100, oldPrice:1450, img:'img/Bazeus22.5.jpg', ph:'20000',
+  { id:'b20-225w-line', name:'Павербанк Baseus 20 000 мА·год, 22,5 Вт (3 кольори: чорний Lightning, інші USB-C)', short:'Павербанк Baseus 20 000 (22,5 Вт)', price:1100, oldPrice:1450, img:'img/Bazeus22.5.jpg', ph:'20000',
     flag:'3 кольори · 22,5 Вт · Поштучно',
-    lead:'Павербанки Baseus 20 000 мА·год із швидкою зарядкою до 22,5 Вт у трьох кольорах: чорний — з роз’ємом Lightning, решта — з USB-C. Продаються поштучно — обирайте потрібну кількість.',
+    lead:'Павербанки Baseus 20 000 мА·год із швидкою зарядкою до 22,5 Вт у трьох кольорах: чорний — з роз’ємом Lightning, решта — з USB-C. Продаються поштучно — обирайте колір і потрібну кількість.',
     points:['Модель доступна у трьох кольорах та продається окремо в будь-якій кількості','Чорний павербанк — з Lightning, інші кольори — з USB-C, зарядка до 22,5 Вт','Вистачає орієнтовно на 2–3 повні зарядки смартфона для дому, роботи й поїздок'],
     desc:[
       'Павербанки Baseus ємністю 20 000 мА·год і потужністю до 22,5 Вт представлені у трьох кольорах. Головна особливість лінійки: чорний варіант оснащено роз’ємом Lightning, тоді як інші кольори йдуть із USB-C.',
@@ -521,24 +529,33 @@ const PRODUCTS = [
       'Ємності 20 000 мА·год вистачає орієнтовно на 2–3 повні зарядки типового смартфона, а швидка зарядка до 22,5 Вт допомагає швидше поповнювати заряд сумісних пристроїв.'],
     specNote:'Характеристики вказано за даними виробника. У каталозі нижче також можна обрати окремі модифікації за кольором і роз’ємом.',
     specs:[['Формат продажу','поштучно, будь-яка кількість'],['Ємність','20 000 мА·год'],['Швидка зарядка','до 22,5 Вт'],['Чорний колір','роз’єм Lightning'],['Інші кольори','роз’єм USB-C'],['Призначення','смартфони, планшети, навушники, гаджети']] },
-  { id:'b20-usbc', name:'Baseus 20 000 мА·год, 22,5 Вт, USB-C', spec:'20 000 мА·год · 22,5 Вт · USB-C · поштучно', price:1100, oldPrice:1450, img:'img/baseus-20000-usbc.png', ph:'20000',
-    desc:['Павербанк на 20 000 мА·год із потужністю до 22,5 Вт у версії з USB-C — для щоденної підзарядки смартфона, навушників і планшета. Вистачає орієнтовно на 2–3 повні зарядки смартфона.','Продається поштучно — можна обрати будь-яку кількість у кошику.'],
-    specs:[['Формат продажу','поштучно'],['Ємність','20 000 мА·год'],['Швидка зарядка','до 22,5 Вт'],['Роз’єм','USB-C']] },
-  { id:'b20-lightning', name:'Baseus 20 000 мА·год, 22,5 Вт, Lightning (чорний)', spec:'20 000 мА·год · 22,5 Вт · Lightning · чорний · поштучно', price:1100, oldPrice:1450, img:'img/baseus-20000-lightning.png', ph:'20000',
+  { id:'b20-lightning', name:'Павербанк Baseus 20 000 мА·год, 22,5 Вт · Чорний (Lightning)', spec:'20 000 мА·год · 22,5 Вт · Lightning · чорний · поштучно', price:1100, oldPrice:1450, img:'img/baseus-20000-lightning.png', ph:'20000',
     desc:['Чорний павербанк на 20 000 мА·год із потужністю до 22,5 Вт та роз’ємом Lightning. Вистачає орієнтовно на 2–3 повні зарядки смартфона.','Продається поштучно — задайте потрібну кількість під час замовлення.'],
     specs:[['Формат продажу','поштучно'],['Ємність','20 000 мА·год'],['Швидка зарядка','до 22,5 Вт'],['Роз’єм','Lightning'],['Колір','чорний']] },
-  { id:'bipow-30000', name:'Baseus Bipow 30 000 мА·год, 20 Вт', spec:'30 000 мА·год · 20 Вт · цифровий дисплей · поштучно', price:1950, oldPrice:2450, img:'img/baseus-bipow-30000.png', ph:'30000',
+  { id:'b20-usbc', name:'Павербанк Baseus 20 000 мА·год, 22,5 Вт · Світлий / інший колір (USB-C)', spec:'20 000 мА·год · 22,5 Вт · USB-C · поштучно', price:1100, oldPrice:1450, img:'img/baseus-20000-usbc.png', ph:'20000',
+    desc:['Павербанк на 20 000 мА·год із потужністю до 22,5 Вт у версії з USB-C — для щоденної підзарядки смартфона, навушників і планшета. Вистачає орієнтовно на 2–3 повні зарядки смартфона.','Продається поштучно — можна обрати будь-яку кількість у кошику.'],
+    specs:[['Формат продажу','поштучно'],['Ємність','20 000 мА·год'],['Швидка зарядка','до 22,5 Вт'],['Роз’єм','USB-C']] },
+  { id:'bipow-30000', name:'Павербанк Baseus Bipow 30 000 мА·год, 20 Вт', spec:'30 000 мА·год · 20 Вт · цифровий дисплей · поштучно', price:1950, oldPrice:2450, img:'img/baseus-bipow-30000.png', ph:'30000',
     desc:['Павербанк на 30 000 мА·год із зарядкою 20 Вт і цифровим дисплеєм. Вистачає орієнтовно на 3–4 повні зарядки типового смартфона, а також на планшет і навушники.','Має USB-C, два USB-A та цифровий індикатор відсотків — добре підходить для тривалих поїздок і відключень світла.'],
     specs:[['Ємність','30 000 мА·год (3,7 В, 111 Вт·год)'],['Номінальна ємність','18 000 мА·год (5 В / 3 А)'],['Швидка зарядка','до 20 Вт (USB-C)'],['Виходи','USB-C, 2× USB-A'],['Модель','Baseus PPBD30K']] },
-  { id:'bipow-20000', name:'Baseus Bipow 20 000 мА·год, 20 Вт', spec:'20 000 мА·год · 20 Вт · поштучно', price:1550, oldPrice:1950, img:'img/baseus-bipow-20000.png', ph:'20000',
+  { id:'bipow-20000', name:'Павербанк Baseus Bipow 20 000 мА·год, 20 Вт', spec:'20 000 мА·год · 20 Вт · поштучно', price:1550, oldPrice:1950, img:'img/baseus-bipow-20000.png', ph:'20000',
     desc:['Золота середина за розміром і ємністю: легший за версію на 30 000 мА·год, але все одно вистачає орієнтовно на 2–3 повні зарядки смартфона. Зарядка 20 Вт підходить для сучасних смартфонів і планшетів.','Добре лягає в сумку чи рюкзак — для щоденних поїздок, навчання або роботи поза домом.'],
     specs:[['Ємність','20 000 мА·год'],['Швидка зарядка','до 20 Вт'],['Серія','Baseus Bipow']] },
-  { id:'b10-magsafe', name:'Baseus 10 000 мА·год MagSafe, PD 20 Вт', spec:'10 000 мА·год · PD 20 Вт · магнітне кріплення MagSafe · поштучно', price:1200, oldPrice:1550, img:'img/baseus-10000-magsafe.png', ph:'10000',
+  { id:'b10-magsafe', name:'Павербанк Baseus 10 000 мА·год MagSafe, PD 20 Вт', spec:'10 000 мА·год · PD 20 Вт · магнітне кріплення MagSafe · поштучно', price:1200, oldPrice:1550, img:'img/baseus-10000-magsafe.png', ph:'10000',
     desc:['Компактний павербанк на 10 000 мА·год, який магнітом кріпиться до задньої панелі iPhone із підтримкою MagSafe. Без зайвих кабелів і павербанка, що телепається в кишені.','Через кабель підтримує швидку зарядку PD 20 Вт. Вистачає орієнтовно на одну-дві повні зарядки смартфона.'],
     specs:[['Ємність','10 000 мА·год'],['Швидка зарядка','PD 20 Вт'],['MagSafe','магнітне кріплення']] },
   { id:'almina-2424', name:'Ліхтар Almina DL-2424', spec:'Компактний ліхтар для дому, авто та походів · поштучно', price:550, oldPrice:750, img:'img/almina-dl-2424.jpg', ph:'LED', kind:'light',
     desc:['Практичний ліхтар для дому, автомобіля та походів. Тримайте його вдома чи в машині на випадок відключення світла.','Гарно доповнює павербанк: світло і зарядка для телефона завжди під рукою.'],
     specs:[['Модель','Almina DL-2424']] }
+];
+
+const HERO_VARIANTS = [
+  { id:'b20-lightning', label:'Чорний · Lightning (22,5 Вт)' },
+  { id:'b20-usbc', label:'Світлий / інший колір · USB-C (22,5 Вт)' },
+  { id:'bipow-20000', label:'Baseus Bipow 20 000 · 20 Вт (USB-C)' },
+  { id:'bipow-30000', label:'Baseus Bipow 30 000 · 20 Вт (USB-C)' },
+  { id:'b10-magsafe', label:'Baseus 10 000 MagSafe · 20 Вт' },
+  { id:'almina-2424', label:'Ліхтар Almina DL-2424' }
 ];
 
 /* Відгуки покупців: аватар ставимо лише там, де вказано avatar */
@@ -582,6 +599,7 @@ const money = n => new Intl.NumberFormat('uk-UA').format(n) + ' ₴';
 const byId = id => PRODUCTS.find(p => p.id === id);
 const main = byId(CONFIG.mainId);
 const cart = new Map();
+let selectedHeroId = HERO_VARIANTS[0].id;
 
 function discountPct(p){
   if (!p.oldPrice || p.oldPrice <= p.price) return 0;
@@ -638,10 +656,27 @@ $('#tgLink').href = `https://t.me/${CONFIG.telegram}`;
 $('#tgLink').textContent = '@' + CONFIG.telegram;
 
 function renderHeroPicker(){
-  const q = cart.get(main.id) || 0;
-  $('#mPicker').innerHTML = q
-    ? `<span class="hero-picker-label">Кількість у замовленні:</span><div class="step"><button type="button" data-a="dec" data-id="${main.id}" aria-label="Менше">−</button><output>${q}</output><button type="button" data-a="inc" data-id="${main.id}" aria-label="Більше">+</button></div>`
-    : `<span class="hero-picker-label">Оберіть потрібну кількість поштучно</span>`;
+  const activeProd = byId(selectedHeroId) || byId('b20-lightning');
+  const q = cart.get(activeProd.id) || 0;
+  const opts = HERO_VARIANTS.map(v => {
+    const p = byId(v.id);
+    const priceLabel = p ? ` · ${money(p.price)}` : '';
+    return `<option value="${v.id}"${v.id === activeProd.id ? ' selected' : ''}>${escapeHtml(v.label + priceLabel)}</option>`;
+  }).join('');
+  $('#mPicker').innerHTML = `
+    <div class="hero-picker-top">
+      <span class="hero-picker-label">Оберіть модель / колір і кількість</span>
+      <span class="hero-picker-label">${money(activeProd.price)} за 1 шт</span>
+    </div>
+    <div class="hero-picker-controls">
+      <select class="hero-select" id="heroVariantSelect" aria-label="Вибір павербанка або кольору">${opts}</select>
+      <div class="step">
+        <button type="button" data-a="dec" data-id="${activeProd.id}" aria-label="Менше">−</button>
+        <output>${q}</output>
+        <button type="button" data-a="inc" data-id="${activeProd.id}" aria-label="Більше">+</button>
+      </div>
+    </div>
+  `;
 }
 
 /* відгуки */
@@ -812,6 +847,13 @@ function change(id, d){
   q ? cart.set(id, q) : cart.delete(id);
   sync();
 }
+function replaceCartItem(oldId, newId){
+  if (oldId === newId) return;
+  const qty = cart.get(oldId) || 1;
+  cart.delete(oldId);
+  cart.set(newId, (cart.get(newId) || 0) + qty);
+  sync();
+}
 function sync(){
   $('#cnt').textContent = count();
   const bar = $('#mbar');
@@ -828,8 +870,13 @@ function renderCart(){
     return;
   }
   const keep = readForm();
-  body.innerHTML = [...cart].map(([id,q]) => { const p = byId(id);
-    return `<div class="li">${imgTag(p)}<div><b>${p.name}</b><div class="step"><button type="button" data-a="dec" data-id="${id}" aria-label="Менше">−</button><output>${q}</output><button type="button" data-a="inc" data-id="${id}" aria-label="Більше">+</button></div></div><div class="sum">${money(p.price*q)}</div></div>`;
+  const selectableProducts = PRODUCTS.filter(p => p.id !== main.id);
+  body.innerHTML = [...cart].map(([id,q]) => {
+    const p = byId(id);
+    const itemOptions = selectableProducts.map(opt =>
+      `<option value="${opt.id}"${opt.id === id ? ' selected' : ''}>${escapeHtml(opt.name)} (${money(opt.price)})</option>`
+    ).join('');
+    return `<div class="li">${imgTag(p)}<div><b>${escapeHtml(p.name)}</b><div class="li-controls"><select class="li-select" data-swap-id="${id}" aria-label="Змінити модель або колір">${itemOptions}</select><div class="step"><button type="button" data-a="dec" data-id="${id}" aria-label="Менше">−</button><output>${q}</output><button type="button" data-a="inc" data-id="${id}" aria-label="Більше">+</button></div></div></div><div class="sum">${money(p.price*q)}</div></div>`;
   }).join('') + `
   <div class="total"><span>Разом</span><span>${money(total())}</span></div>
   <form id="orderForm" novalidate>
@@ -873,6 +920,18 @@ function readForm(){
   return data;
 }
 function openCart(){ stage = 'cart'; renderCart(); if (!dlg.open) dlg.showModal(); }
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'heroVariantSelect'){
+    selectedHeroId = e.target.value;
+    renderHeroPicker();
+    return;
+  }
+  const swapId = e.target.dataset?.swapId;
+  if (swapId){
+    replaceCartItem(swapId, e.target.value);
+  }
+});
 
 document.addEventListener('click', e => {
   const cityOpt = e.target.closest('.city-option');
@@ -985,7 +1044,11 @@ document.addEventListener('paste', e => {
   renderPhoneSlots();
 });
 
-$('#mBuy').addEventListener('click', () => { if (!cart.has(main.id)) change(main.id, 1); openCart(); });
+$('#mBuy').addEventListener('click', () => {
+  const targetId = selectedHeroId || 'b20-lightning';
+  if (!cart.has(targetId)) change(targetId, 1);
+  openCart();
+});
 $('#openCart').addEventListener('click', openCart);
 $('#mbarBtn').addEventListener('click', openCart);
 $('#closeCart').addEventListener('click', () => dlg.close());
