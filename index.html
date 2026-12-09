@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solidei Shop — павербанки Baseus 20 000 мА·год 22,5 Вт і ліхтарі з доставкою по Україні</title>
-<meta name="description" content="Комплект з 3 павербанків Baseus 20 000 мА·год 22,5 Вт (чорний Lightning і версії USB-C), інші павербанки та ліхтарі з доставкою Новою Поштою або Укрпоштою.">
+<meta name="description" content="Павербанки Baseus 20 000 мА·год 22,5 Вт у трьох кольорах (чорний Lightning та версії USB-C) поштучно, інші павербанки та ліхтарі з доставкою Новою Поштою або Укрпоштою.">
 <meta property="og:title" content="Solidei Shop — павербанки Baseus">
 <meta property="og:description" content="Павербанки Baseus і ліхтарі з доставкою Новою Поштою або Укрпоштою по Україні.">
 <!-- TODO: для Facebook/Telegram прев'ю замініть на абсолютний URL: https://ВАШ-ДОМЕН/img/cover.png -->
@@ -64,9 +64,13 @@ button{font:inherit;cursor:pointer}
 .sale-pill{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--orange),var(--orange-2));color:var(--navy-ink);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;box-shadow:0 6px 16px -6px rgba(242,107,58,.75)}
 h1{font-size:clamp(30px,4.6vw,48px);line-height:1.06;letter-spacing:-.03em;font-weight:800;margin:0 0 16px;color:var(--navy-ink);text-wrap:balance}
 .lead{font-size:18px;color:var(--muted);margin:0 0 20px;max-width:48ch}
-.points{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:9px}
+.points{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px}
 .points li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
 .points li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--orange) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
+
+.hero-picker{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px}
+.hero-picker-label{font-size:14px;font-weight:700;color:var(--navy-ink)}
+.hero-picker .step{background:var(--white)}
 
 .buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .price-box{background:var(--white);border:2px solid var(--sale-border);box-shadow:0 14px 30px -14px rgba(242,107,58,.5);border-radius:16px;padding:12px 20px}
@@ -409,10 +413,11 @@ textarea{resize:vertical;min-height:64px}
         <h1 id="mName"></h1>
         <p class="lead" id="mLead"></p>
         <ul class="points" id="mPoints"></ul>
+        <div class="hero-picker" id="mPicker"></div>
         <div class="buy">
           <div class="price-box" id="mPrice"></div>
           <button class="btn" type="button" id="mBuy">Замовити зі знижкою</button>
-          <a class="btn ghost" href="#extras">Усі знижки</a>
+          <a class="btn ghost" href="#extras">Усі кольори та знижки</a>
         </div>
       </div>
       <div class="stage"><img id="mImg" alt=""></div>
@@ -422,7 +427,7 @@ textarea{resize:vertical;min-height:64px}
   <div class="facts">
     <div class="wrap">
       <div><strong>Нова Пошта та Укрпошта</strong><span>доставка по всій Україні</span></div>
-      <div><strong>Одне замовлення — одна посилка</strong><span>додавайте інші товари нижче</span></div>
+      <div><strong>Одне замовлення — одна посилка</strong><span>беріть будь-яку кількість і комбінації</span></div>
       <div><strong>Підтвердимо в Telegram або по телефону</strong><span>перед відправкою</span></div>
     </div>
   </div>
@@ -438,8 +443,8 @@ textarea{resize:vertical;min-height:64px}
     <div class="wrap">
       <div class="head">
         <h2>Знижки на весь каталог</h2>
-        <p class="sub">Інші павербанки та ліхтар зі знижками. Все, що додасте, поїде разом із головним товаром.</p>
-        <div class="promo-note"><b>Акція діє зараз:</b> на кожну позицію вже застосовано знижку — обирайте потрібне та оформлюйте в один клік.</div>
+        <p class="sub">Обирайте будь-яку кількість кожного павербанка (чорний Lightning, варіанти USB-C, моделі на 20 000 та 30 000 мА·год) і ліхтар в одне замовлення.</p>
+        <div class="promo-note"><b>Продаж поштучно:</b> на кожну позицію вже діє знижка — обирайте потрібну кількість та оформлюйте в один клік.</div>
       </div>
       <div class="rows" id="rows"></div>
     </div>
@@ -457,7 +462,7 @@ textarea{resize:vertical;min-height:64px}
     <div class="wrap">
       <h2>Як замовити</h2>
       <ol class="steps">
-        <li><h3>Оберіть товари</h3><p>Натисніть «Замовити зі знижкою» або «Додати» біля потрібних позицій.</p></li>
+        <li><h3>Оберіть товари і кількість</h3><p>Натисніть «Замовити зі знижкою» або «Додати» й задайте потрібну кількість по кожній позиції.</p></li>
         <li><h3>Залиште дані для доставки</h3><p>Ім’я, телефон, місто, пошту та номер відділення або індекс.</p></li>
         <li><h3>Підтвердіть і отримайте</h3><p>Ми зв’яжемося, підтвердимо замовлення й відправимо обраною поштою.</p></li>
       </ol>
@@ -467,7 +472,7 @@ textarea{resize:vertical;min-height:64px}
   <section class="faq" id="faq">
     <div class="wrap">
       <h2>Питання та відповіді</h2>
-      <details><summary>Чим відрізняються павербанки в наборі з 3 штук?</summary><p>Усі три моделі мають ємність 20 000 мА·год і швидку зарядку до 22,5 Вт. Чорний павербанк виконаний під Lightning, а решта — з USB-C, тож зручно закрити потреби різних пристроїв одразу або поділитися з близькими.</p></details>
+      <details><summary>У чому різниця між кольорами павербанків на 20 000 мА·год, 22,5 Вт?</summary><p>Лінійка представлена у трьох кольорах і продається поштучно: чорний павербанк йде з роз’ємом Lightning, а інші варіанти — з USB-C. Можна взяти один штук або будь-яку кількість під свої пристрої.</p></details>
       <details><summary>Який павербанк обрати ще?</summary><p>10 000 мА·год — на день у місті, зручно з iPhone завдяки MagSafe. 20 000 — на кілька днів або на двох. 30 000 — для тривалих відключень світла, поїздок і кемпінгу, коли розеток поруч немає.</p></details>
       <details><summary>Як відбувається доставка?</summary><p>Відправляємо Новою Поштою або Укрпоштою по всій Україні після підтвердження замовлення.</p></details>
       <details><summary>Як оплатити?</summary><p>Оплата при отриманні у відділенні пошти після підтвердження замовлення.</p></details>
@@ -501,44 +506,44 @@ textarea{resize:vertical;min-height:64px}
 const CONFIG = {
   telegram: 'solidei_manager_bot', // TODO: ваш Telegram-юзернейм без @
   orderEndpoint: '/api/order', // функція, що шле замовлення в Telegram-бот (api/order.js). Порожньо або помилка — запасний варіант: Telegram із готовим текстом
-  mainId: 'pack3-20000-225w'       // id головного товару
+  mainId: 'b20-225w-line'        // id головного товару в hero
 };
 
-/* Ціни в грн — актуальні ціни зі знижкою та старі ціни (oldPrice). */
+/* Ціни в грн — актуальні ціни зі знижкою та старі ціни (oldPrice). Усі позиції продаються поштучно. */
 const PRODUCTS = [
-  { id:'pack3-20000-225w', name:'Набір з 3 павербанків Baseus 20 000 мА·год, 22,5 Вт', short:'3 павербанки Baseus 20 000', price:3150, oldPrice:3900, img:'img/Baseus22.5.jpg', ph:'3×20k',
-    flag:'Комплект 3 шт · 22,5 Вт',
-    lead:'Три павербанки Baseus по 20 000 мА·год із зарядкою до 22,5 Вт: чорний — з роз’ємом Lightning, решта — з USB-C. Зручний запас для дому, поїздок і відключень світла.',
-    points:['3 павербанки по 20 000 мА·год — вистачить надовго для всієї родини або кількох гаджетів','Чорний павербанк з Lightning, інші — з USB-C, підтримка зарядки до 22,5 Вт','Зручно тримати окремо вдома, в сумці та в поїздках'],
+  { id:'b20-225w-line', name:'Baseus 20 000 мА·год, 22,5 Вт (3 кольори: чорний Lightning, інші USB-C)', short:'Baseus 20 000 (22,5 Вт)', price:1100, oldPrice:1450, img:'img/Bazeus22.5.jpg', ph:'20000',
+    flag:'3 кольори · 22,5 Вт · Поштучно',
+    lead:'Павербанки Baseus 20 000 мА·год із швидкою зарядкою до 22,5 Вт у трьох кольорах: чорний — з роз’ємом Lightning, решта — з USB-C. Продаються поштучно — обирайте потрібну кількість.',
+    points:['Модель доступна у трьох кольорах та продається окремо в будь-якій кількості','Чорний павербанк — з Lightning, інші кольори — з USB-C, зарядка до 22,5 Вт','Вистачає орієнтовно на 2–3 повні зарядки смартфона для дому, роботи й поїздок'],
     desc:[
-      'У цьому комплекті зібрано 3 павербанки Baseus ємністю по 20 000 мА·год і потужністю до 22,5 Вт. Чорний варіант розрахований під роз’єм Lightning, а інші павербанки в наборі — з USB-C, тож підходять під різні кабелі та пристрої.',
-      'Кожного павербанка вистачає орієнтовно на 2–3 повні зарядки типового смартфона залежно від ємності акумулятора та сценарію використання. Підтримка швидкої зарядки до 22,5 Вт допомагає швидше поповнювати заряд сумісних гаджетів.',
-      'Набір зручний тим, що один пристрій може лежати в рюкзаку, інший — дома на випадок відключення світла, а третій — у поїздці або у близьких.'],
-    specNote:'Характеристики вказано за даними виробника та конфігурацією набору.',
-    specs:[['Кількість у наборі','3 павербанки'],['Ємність кожного','20 000 мА·год'],['Швидка зарядка','до 22,5 Вт'],['Чорний павербанк','роз’єм Lightning'],['Інші павербанки в наборі','USB-C'],['Призначення','смартфони, планшети, навушники, гаджети']] },
-  { id:'bipow-30000', name:'Baseus Bipow 30 000 мА·год, 20 Вт', spec:'30 000 мА·год · 20 Вт · цифровий дисплей', price:1950, oldPrice:2450, img:'img/baseus-bipow-30000.png', ph:'30000',
+      'Павербанки Baseus ємністю 20 000 мА·год і потужністю до 22,5 Вт представлені у трьох кольорах. Головна особливість лінійки: чорний варіант оснащено роз’ємом Lightning, тоді як інші кольори йдуть із USB-C.',
+      'Кожен павербанк продається поштучно — можна замовити одну штуку або одразу кілька в будь-якій кількості та комбінації роз’ємів під ваші гаджети.',
+      'Ємності 20 000 мА·год вистачає орієнтовно на 2–3 повні зарядки типового смартфона, а швидка зарядка до 22,5 Вт допомагає швидше поповнювати заряд сумісних пристроїв.'],
+    specNote:'Характеристики вказано за даними виробника. У каталозі нижче також можна обрати окремі модифікації за кольором і роз’ємом.',
+    specs:[['Формат продажу','поштучно, будь-яка кількість'],['Ємність','20 000 мА·год'],['Швидка зарядка','до 22,5 Вт'],['Чорний колір','роз’єм Lightning'],['Інші кольори','роз’єм USB-C'],['Призначення','смартфони, планшети, навушники, гаджети']] },
+  { id:'b20-usbc', name:'Baseus 20 000 мА·год, 22,5 Вт, USB-C', spec:'20 000 мА·год · 22,5 Вт · USB-C · поштучно', price:1100, oldPrice:1450, img:'img/baseus-20000-usbc.png', ph:'20000',
+    desc:['Павербанк на 20 000 мА·год із потужністю до 22,5 Вт у версії з USB-C — для щоденної підзарядки смартфона, навушників і планшета. Вистачає орієнтовно на 2–3 повні зарядки смартфона.','Продається поштучно — можна обрати будь-яку кількість у кошику.'],
+    specs:[['Формат продажу','поштучно'],['Ємність','20 000 мА·год'],['Швидка зарядка','до 22,5 Вт'],['Роз’єм','USB-C']] },
+  { id:'b20-lightning', name:'Baseus 20 000 мА·год, 22,5 Вт, Lightning (чорний)', spec:'20 000 мА·год · 22,5 Вт · Lightning · чорний · поштучно', price:1100, oldPrice:1450, img:'img/baseus-20000-lightning.png', ph:'20000',
+    desc:['Чорний павербанк на 20 000 мА·год із потужністю до 22,5 Вт та роз’ємом Lightning. Вистачає орієнтовно на 2–3 повні зарядки смартфона.','Продається поштучно — задайте потрібну кількість під час замовлення.'],
+    specs:[['Формат продажу','поштучно'],['Ємність','20 000 мА·год'],['Швидка зарядка','до 22,5 Вт'],['Роз’єм','Lightning'],['Колір','чорний']] },
+  { id:'bipow-30000', name:'Baseus Bipow 30 000 мА·год, 20 Вт', spec:'30 000 мА·год · 20 Вт · цифровий дисплей · поштучно', price:1950, oldPrice:2450, img:'img/baseus-bipow-30000.png', ph:'30000',
     desc:['Павербанк на 30 000 мА·год із зарядкою 20 Вт і цифровим дисплеєм. Вистачає орієнтовно на 3–4 повні зарядки типового смартфона, а також на планшет і навушники.','Має USB-C, два USB-A та цифровий індикатор відсотків — добре підходить для тривалих поїздок і відключень світла.'],
     specs:[['Ємність','30 000 мА·год (3,7 В, 111 Вт·год)'],['Номінальна ємність','18 000 мА·год (5 В / 3 А)'],['Швидка зарядка','до 20 Вт (USB-C)'],['Виходи','USB-C, 2× USB-A'],['Модель','Baseus PPBD30K']] },
-  { id:'bipow-20000', name:'Baseus Bipow 20 000 мА·год, 20 Вт', spec:'20 000 мА·год · 20 Вт', price:1550, oldPrice:1950, img:'img/baseus-bipow-20000.png', ph:'20000',
+  { id:'bipow-20000', name:'Baseus Bipow 20 000 мА·год, 20 Вт', spec:'20 000 мА·год · 20 Вт · поштучно', price:1550, oldPrice:1950, img:'img/baseus-bipow-20000.png', ph:'20000',
     desc:['Золота середина за розміром і ємністю: легший за версію на 30 000 мА·год, але все одно вистачає орієнтовно на 2–3 повні зарядки смартфона. Зарядка 20 Вт підходить для сучасних смартфонів і планшетів.','Добре лягає в сумку чи рюкзак — для щоденних поїздок, навчання або роботи поза домом.'],
     specs:[['Ємність','20 000 мА·год'],['Швидка зарядка','до 20 Вт'],['Серія','Baseus Bipow']] },
-  { id:'b20-usbc', name:'Baseus 20 000 мА·год, 22,5 Вт, USB-C', spec:'20 000 мА·год · 22,5 Вт · USB-C · синьо-білий', price:1100, oldPrice:1450, img:'img/baseus-20000-usbc.png', ph:'20000',
-    desc:['Павербанк на 20 000 мА·год із потужністю до 22,5 Вт — для щоденної підзарядки смартфона, навушників і планшета. Вистачає орієнтовно на 2–3 повні зарядки смартфона.','Версія з USB-C, колір синьо-білий.'],
-    specs:[['Ємність','20 000 мА·год'],['Швидка зарядка','до 22,5 Вт'],['Роз’єм','USB-C'],['Колір','синьо-білий']] },
-  { id:'b20-lightning', name:'Baseus 20 000 мА·год, 22,5 Вт, Lightning', spec:'20 000 мА·год · 22,5 Вт · Lightning · чорний', price:1100, oldPrice:1450, img:'img/baseus-20000-lightning.png', ph:'20000',
-    desc:['Така сама ємність 20 000 мА·год і потужність до 22,5 Вт, але у версії з роз’ємом Lightning. Чорний колір.','Вистачає орієнтовно на 2–3 повні зарядки смартфона.'],
-    specs:[['Ємність','20 000 мА·год'],['Швидка зарядка','до 22,5 Вт'],['Роз’єм','Lightning'],['Колір','чорний']] },
-  { id:'b10-magsafe', name:'Baseus 10 000 мА·год MagSafe, PD 20 Вт', spec:'10 000 мА·год · PD 20 Вт · магнітне кріплення MagSafe', price:1200, oldPrice:1550, img:'img/baseus-10000-magsafe.png', ph:'10000',
+  { id:'b10-magsafe', name:'Baseus 10 000 мА·год MagSafe, PD 20 Вт', spec:'10 000 мА·год · PD 20 Вт · магнітне кріплення MagSafe · поштучно', price:1200, oldPrice:1550, img:'img/baseus-10000-magsafe.png', ph:'10000',
     desc:['Компактний павербанк на 10 000 мА·год, який магнітом кріпиться до задньої панелі iPhone із підтримкою MagSafe. Без зайвих кабелів і павербанка, що телепається в кишені.','Через кабель підтримує швидку зарядку PD 20 Вт. Вистачає орієнтовно на одну-дві повні зарядки смартфона.'],
     specs:[['Ємність','10 000 мА·год'],['Швидка зарядка','PD 20 Вт'],['MagSafe','магнітне кріплення']] },
-  { id:'almina-2424', name:'Ліхтар Almina DL-2424', spec:'Компактний ліхтар для дому, авто та походів', price:550, oldPrice:750, img:'img/almina-dl-2424.jpg', ph:'LED', kind:'light',
+  { id:'almina-2424', name:'Ліхтар Almina DL-2424', spec:'Компактний ліхтар для дому, авто та походів · поштучно', price:550, oldPrice:750, img:'img/almina-dl-2424.jpg', ph:'LED', kind:'light',
     desc:['Практичний ліхтар для дому, автомобіля та походів. Тримайте його вдома чи в машині на випадок відключення світла.','Гарно доповнює павербанк: світло і зарядка для телефона завжди під рукою.'],
     specs:[['Модель','Almina DL-2424']] }
 ];
 
 /* Відгуки покупців: аватар ставимо лише там, де вказано avatar */
 const REVIEWS = [
-  { name:'Олександр К.', city:'Дніпро', item:'Набір 3× 20 000', avatar:'img/avatar-oleksandr.png', text:'Взяв комплект із трьох павербанків по 20 000 мА·год. Зручно, що є і USB-C, і чорний під Lightning — вистачає і мені, і рідним.', rating:5 },
+  { name:'Олександр К.', city:'Дніпро', item:'Baseus 20 000 (22,5 Вт)', avatar:'img/avatar-oleksandr.png', text:'Взяв одразу кілька павербанків по 20 000 мА·год різних кольорів. Зручно, що чорний іде з Lightning, а інші з USB-C — підійшли під усі пристрої вдома.', rating:5 },
   { name:'Марина Т.', city:'Львів', item:'MagSafe 10 000', text:'Дуже зручно для iPhone — примагнітив і пішов у справах без дротів. За ціною зі знижкою взагалі топ, ще й ліхтар докинула в замовлення.', rating:5 },
   { name:'Дмитро В.', city:'Київ', item:'Baseus Bipow 20 000', text:'Оптимальний розмір для рюкзака. На пару днів спокійно вистачає, корпус міцний, нічого не люфтить. Підтвердили замовлення швидко.', rating:5 }
 ];
@@ -622,7 +627,7 @@ $('#mLead').textContent = main.lead;
 $('#mPoints').innerHTML = main.points.map(t => `<li>${t}</li>`).join('');
 $('#mPrice').innerHTML =
   `<div class="price"><div class="price-row"><span class="now">${money(main.price)}</span>${main.oldPrice ? `<span class="old">${money(main.oldPrice)}</span>` : ''}</div></div>` +
-  (mainSave ? `<span class="price-sub">Ціна зі знижкою · <span>економія ${money(mainSave)}</span></span>` : `<span class="price-sub">За комплект</span>`);
+  (mainSave ? `<span class="price-sub">Ціна за 1 шт зі знижкою · <span>економія ${money(mainSave)}</span></span>` : `<span class="price-sub">За 1 шт</span>`);
 const mi = $('#mImg'); mi.dataset.id = main.id; mi.alt = main.name; mi.src = main.img;
 document.title = `${main.short} та інші товари — Solidei Shop`;
 $('#aTitle').textContent = 'Про ' + main.short;
@@ -631,6 +636,13 @@ $('#aSpecs').innerHTML = specsHtml(main.specs);
 $('#aNote').textContent = main.specNote || '';
 $('#tgLink').href = `https://t.me/${CONFIG.telegram}`;
 $('#tgLink').textContent = '@' + CONFIG.telegram;
+
+function renderHeroPicker(){
+  const q = cart.get(main.id) || 0;
+  $('#mPicker').innerHTML = q
+    ? `<span class="hero-picker-label">Кількість у замовленні:</span><div class="step"><button type="button" data-a="dec" data-id="${main.id}" aria-label="Менше">−</button><output>${q}</output><button type="button" data-a="inc" data-id="${main.id}" aria-label="Більше">+</button></div>`
+    : `<span class="hero-picker-label">Оберіть потрібну кількість поштучно</span>`;
+}
 
 /* відгуки */
 const emptyAvatarSvg = `<svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M5 19.5c0-3.2 3.1-5.5 7-5.5s7 2.3 7 5.5" fill="currentColor"/></svg>`;
@@ -805,6 +817,7 @@ function sync(){
   const bar = $('#mbar');
   bar.classList.toggle('on', count() > 0);
   $('#mbarBtn').textContent = `Замовлення · ${count()} шт · ${money(total())}`;
+  renderHeroPicker();
   renderRows();
   if (dlg.open && stage === 'cart') renderCart();
 }
@@ -836,14 +849,9 @@ function renderCart(){
       <input id="cityInput" name="city" autocomplete="off" placeholder="Почніть вводити місто..." required>
       <div class="city-suggest" id="citySuggest" role="listbox" hidden></div>
     </div>
-<<<<<<< HEAD
     <label>Служба доставки<select name="carrier"><option value="Нова Пошта">Нова Пошта</option><option value="Укрпошта">Укрпошта</option></select></label>
     <label>Відділення, поштомат або індекс<input name="np" placeholder="Напр.: відділення №12 або індекс" required></label>
     <label>Оплата<select name="pay"><option>При отриманні</option></select></label>
-=======
-    <label>Відділення або поштомат Нової Пошти<input name="np" placeholder="Напр.: відділення №12" required></label>
-    <label>Оплата<select name="pay"><option>При отриманні</option><option>Переказ на картку</option></select></label>
->>>>>>> 6841de06da1fe6c70b970904242f5003aa0f6e7d
     <label>Коментар (необов’язково)<textarea name="note"></textarea></label>
     <p class="err" id="err" role="alert"></p>
     <button class="btn block" type="submit">Підтвердити замовлення</button>
