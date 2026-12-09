@@ -349,6 +349,7 @@ textarea{resize:vertical;min-height:64px}
 .err{color:#B3261E;font-size:14px;margin:0;min-height:1em}
 .empty,.done{text-align:center;padding:48px 8px;color:var(--muted)}
 .done h3{color:var(--navy-ink);font-size:24px;margin:0 0 8px}
+.order-num{display:inline-block;background:var(--tint);color:var(--navy-ink);font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:12px;font-size:14px}
 .mobilebar{display:none}
 
 @media(max-width:860px){
@@ -444,7 +445,7 @@ textarea{resize:vertical;min-height:64px}
     <div class="wrap">
       <div class="head">
         <h2>Знижки на весь каталог</h2>
-        <p class="sub">Обирайте потрібні позиції в одне замовлення, а кількість змінюйте під час оформлення.</p>
+        <p class="sub">Позиції відсортовано від найдешевших до дорожчих. Обирайте потрібні в одне замовлення, а кількість змінюйте під час оформлення.</p>
         <div class="promo-note"><b>Продаж поштучно:</b> на кожну позицію вже діє знижка — обирайте варіант та оформлюйте в один клік.</div>
       </div>
       <div class="rows" id="rows"></div>
@@ -465,7 +466,7 @@ textarea{resize:vertical;min-height:64px}
       <ol class="steps">
         <li><h3>Оберіть колір</h3><p>Натисніть «Замовити зі знижкою» або «Додати» біля потрібного варіанта.</p></li>
         <li><h3>Залиште дані та кількість</h3><p>У вікні замовлення вкажіть кількість, ім’я, телефон, місто, пошту та відділення або індекс.</p></li>
-        <li><h3>Підтвердіть і отримайте</h3><p>Ми зв’яжемося, підтвердимо замовлення й відправимо обраною поштою.</p></li>
+        <li><h3>Підтвердіть і отримайте</h3><p>Кожне замовлення отримує свій номер — ми зв’яжемося, підтвердимо його й відправимо поштою.</p></li>
       </ol>
     </div>
   </section>
@@ -512,10 +513,10 @@ const CONFIG = {
 
 /* Ціни в грн — актуальні ціни зі знижкою та старі ціни (oldPrice). */
 const PRODUCTS = [
-  { id:'b20-225w-line', name:'Павербанк Baseus 20 000 мА·год, 22,5 Вт (чорний Lightning, блакитний і білий USB-C)', short:'Павербанк Baseus 20 000 (22,5 Вт)', price:1100, oldPrice:1450, img:'img/Bazeus22.5.jpg', ph:'20000',
+  { id:'b20-225w-line', name:'Павербанк Baseus 20 000 мА·год, 22,5 Вт', short:'Павербанк Baseus 20 000 (22,5 Вт)', price:1100, oldPrice:1450, img:'img/Bazeus22.5.jpg', ph:'20000',
     flag:'3 кольори · 22,5 Вт · Поштучно',
-    lead:'Павербанки Baseus 20 000 мА·год із швидкою зарядкою 22,5 Вт у трьох кольорах: чорний — Lightning, блакитний та білий — USB-C. Кількість можна змінити під час оформлення замовлення.',
-    points:['Три кольори на вибір: чорний — Lightning, блакитний і білий — USB-C','Швидка зарядка до 22,5 Вт та ємність 20 000 мА·год','Зручно брати поштучно та змінювати кількість у замовленні'],
+    lead:'Павербанки Baseus 20 000 мА·год із швидкою зарядкою 22,5 Вт у трьох кольорах: чорний — з роз’ємом Lightning, блакитний і білий — з роз’ємом USB-C.',
+    points:['Чорний павербанк — з роз’ємом Lightning, блакитний і білий — з роз’ємом USB-C','Швидка зарядка до 22,5 Вт та ємність 20 000 мА·год','Зручно брати поштучно та змінювати кількість у замовленні'],
     desc:[
       'Павербанки Baseus 20 000 мА·год із зарядкою 22,5 Вт доступні у трьох кольорах: чорний павербанк оснащений роз’ємом Lightning, а блакитний і білий — роз’ємом USB-C.',
       'У формі вибору можна обрати конкретний колір, а точну кількість змінити прямо у вікні оформлення замовлення.',
@@ -594,6 +595,15 @@ const byId = id => PRODUCTS.find(p => p.id === id);
 const main = byId(CONFIG.mainId);
 const cart = new Map();
 let selectedHeroId = THREE_COLOR_VARIANTS[0].id;
+
+function generateOrderNumber(){
+  const now = new Date();
+  const y = String(now.getFullYear()).slice(-2);
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  const rnd = Math.floor(1000 + Math.random() * 9000);
+  return `ORD-${y}${m}${d}-${rnd}`;
+}
 
 function discountPct(p){
   if (!p.oldPrice || p.oldPrice <= p.price) return 0;
@@ -696,8 +706,11 @@ if (REVIEWS.length){
   }).join('');
 }
 
-/* додаткові товари */
-const extras = PRODUCTS.filter(p => p.id !== main.id);
+/* додаткові товари — від дешевших до дорожчих */
+const extras = PRODUCTS
+  .filter(p => p.id !== main.id)
+  .sort((a, b) => a.price - b.price);
+
 function renderRows(){
   const open = new Set([...document.querySelectorAll('.more[open]')].map(d => d.dataset.id));
   $('#rows').innerHTML = extras.map(p => {
@@ -1043,10 +1056,10 @@ $('#closeCart').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
 /* відправка */
-function orderText(d){
+function orderText(d, orderNumber){
   const lines = [...cart].map(([id,q]) => `• ${byId(id).name} × ${q} = ${money(byId(id).price*q)}`);
-  return ['Нове замовлення Solidei Shop', ...lines, `Разом: ${money(total())}`, '',
-    `Ім’я: ${d.name}`, `Телефон: ${d.phone}`, `Місто: ${d.city}`, `Доставка: ${d.carrier}`, `Відділення / індекс: ${d.np}`, `Оплата: ${d.pay}`, d.note ? `Коментар: ${d.note}` : ''].filter(Boolean).join('\n');
+  return [`Нове замовлення ${orderNumber} — Solidei Shop`, ...lines, `Разом: ${money(total())}`, '',
+    `Номер: ${orderNumber}`, `Ім’я: ${d.name}`, `Телефон: ${d.phone}`, `Місто: ${d.city}`, `Доставка: ${d.carrier}`, `Відділення / індекс: ${d.np}`, `Оплата: ${d.pay}`, d.note ? `Коментар: ${d.note}` : ''].filter(Boolean).join('\n');
 }
 const tgUrl = text => `https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(text)}`;
 function showDone(html){
@@ -1060,20 +1073,21 @@ document.addEventListener('submit', async e => {
   if (!d.name.trim() || !d.city.trim() || !d.np.trim()){ err.textContent = 'Заповніть ім’я, місто та відділення або індекс.'; return; }
   if (phoneDigits.length !== 10){ err.textContent = 'Введіть усі 10 цифр номера телефону після +38.'; focusPhoneInput(); return; }
   err.textContent = '';
-  const text = orderText(d);
-  const payload = { ...d, items:[...cart].map(([id,q]) => ({id, name:byId(id).name, qty:q, price:byId(id).price})), total:total(), text };
+  const orderNumber = generateOrderNumber();
+  const text = orderText(d, orderNumber);
+  const payload = { orderNumber, ...d, items:[...cart].map(([id,q]) => ({id, name:byId(id).name, qty:q, price:byId(id).price})), total:total(), text };
   const done = () => { phoneDigits = []; phoneCursor = 0; cart.clear(); sync(); };
   if (CONFIG.orderEndpoint){
     try{
       const r = await fetch(CONFIG.orderEndpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
       if (!r.ok) throw 0;
-      done(); showDone('<h3>Дякуємо!</h3><p>Замовлення прийнято. Ми скоро зв’яжемося, щоб підтвердити його.</p>');
+      done(); showDone(`<div class="order-num">№ ${escapeHtml(orderNumber)}</div><h3>Дякуємо!</h3><p>Замовлення прийнято. Ми скоро зв’яжемося, щоб підтвердити його.</p>`);
     }catch{
-      showDone(`<h3>Не вдалося надіслати</h3><p>Надішліть замовлення в Telegram — це займе кілька секунд.</p><p><a class="btn" style="display:inline-block;text-decoration:none" href="${tgUrl(text)}" target="_blank" rel="noopener">Відкрити Telegram</a></p>`);
+      showDone(`<div class="order-num">№ ${escapeHtml(orderNumber)}</div><h3>Не вдалося надіслати</h3><p>Надішліть замовлення в Telegram — це займе кілька секунд.</p><p><a class="btn" style="display:inline-block;text-decoration:none" href="${tgUrl(text)}" target="_blank" rel="noopener">Відкрити Telegram</a></p>`);
     }
   } else {
     window.open(tgUrl(text), '_blank', 'noopener');
-    done(); showDone('<h3>Майже готово</h3><p>Відкрилося вікно Telegram із вашим замовленням. Натисніть «Надіслати», щоб ми його отримали.</p>');
+    done(); showDone(`<div class="order-num">№ ${escapeHtml(orderNumber)}</div><h3>Майже готово</h3><p>Відкрилося вікно Telegram із вашим замовленням. Натисніть «Надіслати», щоб ми його отримали.</p>`);
   }
 });
 
