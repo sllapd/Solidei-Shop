@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solidei Shop — павербанки Baseus і ліхтарі з доставкою Новою Поштою</title>
-<meta name="description" content="Павербанки Baseus на 10 000, 20 000 і 30 000 мА·год та ліхтар Almina. Замовляйте онлайн, доставка Новою Поштою по Україні.">
+<title>Solidei Shop — павербанки Baseus 20 000 мА·год 22,5 Вт і ліхтарі з доставкою по Україні</title>
+<meta name="description" content="Комплект з 3 павербанків Baseus 20 000 мА·год 22,5 Вт (чорний Lightning і версії USB-C), інші павербанки та ліхтарі з доставкою Новою Поштою або Укрпоштою.">
 <meta property="og:title" content="Solidei Shop — павербанки Baseus">
-<meta property="og:description" content="Павербанки Baseus і ліхтарі з доставкою Новою Поштою по Україні.">
+<meta property="og:description" content="Павербанки Baseus і ліхтарі з доставкою Новою Поштою або Укрпоштою по Україні.">
 <!-- TODO: для Facebook/Telegram прев'ю замініть на абсолютний URL: https://ВАШ-ДОМЕН/img/cover.png -->
 <meta property="og:image" content="img/cover.png">
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -62,8 +62,8 @@ button{font:inherit;cursor:pointer}
 .hero-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
 .flag{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:600;color:var(--navy);margin:0}
 .sale-pill{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--orange),var(--orange-2));color:var(--navy-ink);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;box-shadow:0 6px 16px -6px rgba(242,107,58,.75)}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0 0 16px;color:var(--navy-ink);text-wrap:balance}
-.lead{font-size:18px;color:var(--muted);margin:0 0 20px;max-width:46ch}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.06;letter-spacing:-.03em;font-weight:800;margin:0 0 16px;color:var(--navy-ink);text-wrap:balance}
+.lead{font-size:18px;color:var(--muted);margin:0 0 20px;max-width:48ch}
 .points{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:9px}
 .points li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
 .points li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--orange) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
@@ -87,7 +87,7 @@ h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.03em;font-we
 
 .stage{position:relative;aspect-ratio:1;display:grid;place-items:center}
 .stage::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff 0%,#f5f7ff 100%);box-shadow:0 32px 64px -28px rgba(39,46,128,.35),0 0 0 8px rgba(255,255,255,.7)}
-.stage img{position:relative;width:78%;max-height:92%;object-fit:contain;filter:drop-shadow(0 24px 24px rgba(23,27,77,.25));transition:transform .3s ease}
+.stage img{position:relative;width:82%;max-height:88%;object-fit:contain;border-radius:20px;filter:drop-shadow(0 20px 24px rgba(23,27,77,.2));transition:transform .3s ease}
 .stage:hover img{transform:scale(1.03)}
 
 .facts{background:var(--navy-ink);color:#fff}
@@ -228,6 +228,118 @@ label{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:var(--muted)}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;width:100%}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px var(--tint)}
 textarea{resize:vertical;min-height:64px}
+
+/* підказки міст України */
+.city-wrap{position:relative}
+.city-suggest{
+  position:absolute;
+  left:0;
+  right:0;
+  top:calc(100% + 4px);
+  z-index:30;
+  background:var(--white);
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  box-shadow:0 12px 24px -10px rgba(23,27,77,.2);
+  max-height:200px;
+  overflow-y:auto;
+  padding:4px;
+}
+.city-option{
+  display:block;
+  width:100%;
+  border:0;
+  background:transparent;
+  text-align:left;
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:15px;
+  font-weight:500;
+  color:var(--ink);
+}
+.city-option:hover,.city-option.is-active{
+  background:var(--tint);
+  color:var(--navy-ink);
+}
+
+/* анкета телефону з фіксованим +38 та підкресленнями */
+.phone-field{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  background:#fff;
+  cursor:text;
+  transition:border-color .15s,box-shadow .15s;
+}
+.phone-field.is-focused{
+  border-color:var(--navy);
+  box-shadow:0 0 0 3px var(--tint);
+}
+.phone-prefix{
+  flex:none;
+  font-size:16px;
+  font-weight:800;
+  color:var(--navy-ink);
+  letter-spacing:.02em;
+  user-select:none;
+  padding-right:8px;
+  border-right:1.5px solid var(--line);
+}
+.phone-slots{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  flex:1;
+}
+.phone-slot{
+  position:relative;
+  width:18px;
+  height:26px;
+  display:grid;
+  place-items:center;
+  font-size:17px;
+  font-weight:700;
+  color:var(--navy-ink);
+  border-bottom:2px solid #B9C0D8;
+  transition:border-color .15s,color .15s;
+}
+.phone-slot.filled{
+  border-bottom-color:var(--navy);
+}
+.phone-slot.active{
+  border-bottom-color:var(--orange);
+}
+.phone-slot.active::after{
+  content:"";
+  position:absolute;
+  bottom:3px;
+  width:10px;
+  height:2px;
+  background:var(--orange);
+  animation:blink 1s infinite;
+}
+.phone-slot.filled.active::after{
+  display:none;
+}
+.phone-gap{
+  width:6px;
+  flex:none;
+}
+.phone-capture{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+  width:1px;
+  height:1px;
+  border:0;
+  padding:0;
+}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
 .note{font-size:13px;color:var(--muted);margin:0}
 .err{color:#B3261E;font-size:14px;margin:0;min-height:1em}
 .empty,.done{text-align:center;padding:48px 8px;color:var(--muted)}
@@ -255,10 +367,17 @@ textarea{resize:vertical;min-height:64px}
   .mobilebar.on{display:block}
   body{padding-bottom:0}
 }
+@media(max-width:420px){
+  .phone-field{gap:7px;padding:10px 9px}
+  .phone-prefix{font-size:15px;padding-right:6px}
+  .phone-slots{gap:3px}
+  .phone-slot{width:15px;height:24px;font-size:15px}
+  .phone-gap{width:4px}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   dialog[open]{animation:none}
-  .btn,.stage img,.row,.add,.cartbtn{transition:none}
+  .btn,.stage img,.row,.add,.cartbtn,.phone-slot.active::after{transition:none;animation:none}
 }
 </style>
 </head>
@@ -302,7 +421,7 @@ textarea{resize:vertical;min-height:64px}
 
   <div class="facts">
     <div class="wrap">
-      <div><strong>Нова Пошта по Україні</strong><span>у відділення або поштомат</span></div>
+      <div><strong>Нова Пошта та Укрпошта</strong><span>доставка по всій Україні</span></div>
       <div><strong>Одне замовлення — одна посилка</strong><span>додавайте інші товари нижче</span></div>
       <div><strong>Підтвердимо в Telegram або по телефону</strong><span>перед відправкою</span></div>
     </div>
@@ -329,7 +448,7 @@ textarea{resize:vertical;min-height:64px}
   <section class="reviews" id="reviews" hidden>
     <div class="wrap">
       <h2>Відгуки покупців</h2>
-      <p class="sub">Що пишуть клієнти після отримання посилок Новою Поштою.</p>
+      <p class="sub">Що пишуть клієнти після отримання посилок по Україні.</p>
       <div class="rev-grid" id="revList"></div>
     </div>
   </section>
@@ -339,8 +458,8 @@ textarea{resize:vertical;min-height:64px}
       <h2>Як замовити</h2>
       <ol class="steps">
         <li><h3>Оберіть товари</h3><p>Натисніть «Замовити зі знижкою» або «Додати» біля потрібних позицій.</p></li>
-        <li><h3>Залиште дані для доставки</h3><p>Ім’я, телефон, місто та відділення Нової Пошти.</p></li>
-        <li><h3>Підтвердіть і отримайте</h3><p>Ми зв’яжемося, підтвердимо замовлення й відправимо Новою Поштою.</p></li>
+        <li><h3>Залиште дані для доставки</h3><p>Ім’я, телефон, місто, пошту та номер відділення або індекс.</p></li>
+        <li><h3>Підтвердіть і отримайте</h3><p>Ми зв’яжемося, підтвердимо замовлення й відправимо обраною поштою.</p></li>
       </ol>
     </div>
   </section>
@@ -348,9 +467,10 @@ textarea{resize:vertical;min-height:64px}
   <section class="faq" id="faq">
     <div class="wrap">
       <h2>Питання та відповіді</h2>
-      <details><summary>Який павербанк обрати?</summary><p>10 000 мА·год — на день у місті, зручно з iPhone завдяки MagSafe. 20 000 — на кілька днів або на двох. 30 000 — для поїздок і кемпінгу, коли розеток поруч немає.</p></details>
-      <details><summary>Як відбувається доставка?</summary><p>Відправляємо Новою Поштою у відділення або поштомат по всій Україні після підтвердження замовлення.</p></details>
-      <details><summary>Як оплатити?</summary><p>Оплата при отриманні у відділенні Нової Пошти або переказом на картку після підтвердження замовлення.</p></details>
+      <details><summary>Чим відрізняються павербанки в наборі з 3 штук?</summary><p>Усі три моделі мають ємність 20 000 мА·год і швидку зарядку до 22,5 Вт. Чорний павербанк виконаний під Lightning, а решта — з USB-C, тож зручно закрити потреби різних пристроїв одразу або поділитися з близькими.</p></details>
+      <details><summary>Який павербанк обрати ще?</summary><p>10 000 мА·год — на день у місті, зручно з iPhone завдяки MagSafe. 20 000 — на кілька днів або на двох. 30 000 — для тривалих відключень світла, поїздок і кемпінгу, коли розеток поруч немає.</p></details>
+      <details><summary>Як відбувається доставка?</summary><p>Відправляємо Новою Поштою або Укрпоштою по всій Україні після підтвердження замовлення.</p></details>
+      <details><summary>Як оплатити?</summary><p>Оплата при отриманні у відділенні пошти після підтвердження замовлення.</p></details>
       <details><summary>Чи можна повернути товар?</summary><p>Умови повернення та гарантії визначає Закон України «Про захист прав споживачів». Напишіть нам у Telegram — підкажемо, що робити в вашій ситуації.</p></details>
     </div>
   </section>
@@ -381,21 +501,24 @@ textarea{resize:vertical;min-height:64px}
 const CONFIG = {
   telegram: 'solidei_manager_bot', // TODO: ваш Telegram-юзернейм без @
   orderEndpoint: '/api/order', // функція, що шле замовлення в Telegram-бот (api/order.js). Порожньо або помилка — запасний варіант: Telegram із готовим текстом
-  mainId: 'bipow-30000'       // id головного товару
+  mainId: 'pack3-20000-225w'       // id головного товару
 };
 
 /* Ціни в грн — актуальні ціни зі знижкою та старі ціни (oldPrice). */
 const PRODUCTS = [
-  { id:'bipow-30000', name:'Baseus Bipow 30 000 мА·год, 20 Вт', short:'Baseus Bipow 30 000', price:1950, oldPrice:2450, img:'img/baseus-bipow-30000.png', ph:'30000',
-    flag:'Найбільша ємність',
-    lead:'Павербанк на 30 000 мА·год із зарядкою 20 Вт і цифровим дисплеєм. Вистачає на кілька повних зарядок смартфона, а ще на планшет і навушники.',
-    points:['30 000 мА·год — орієнтовно 3–4 повні зарядки типового смартфона','Цифровий дисплей із відсотками заряду та зарядка 20 Вт','Для відключень світла, поїздок і кемпінгу'],
+  { id:'pack3-20000-225w', name:'Набір з 3 павербанків Baseus 20 000 мА·год, 22,5 Вт', short:'3 павербанки Baseus 20 000', price:3150, oldPrice:3900, img:'img/Baseus22.5.jpg', ph:'3×20k',
+    flag:'Комплект 3 шт · 22,5 Вт',
+    lead:'Три павербанки Baseus по 20 000 мА·год із зарядкою до 22,5 Вт: чорний — з роз’ємом Lightning, решта — з USB-C. Зручний запас для дому, поїздок і відключень світла.',
+    points:['3 павербанки по 20 000 мА·год — вистачить надовго для всієї родини або кількох гаджетів','Чорний павербанк з Lightning, інші — з USB-C, підтримка зарядки до 22,5 Вт','Зручно тримати окремо вдома, в сумці та в поїздках'],
     desc:[
-      'Baseus Bipow на 30 000 мА·год — для тих, хто не хоче шукати розетку. За номінальною ємністю 18 000 мА·год (при 5 В) його вистачає орієнтовно на 3–4 повні зарядки типового смартфона, а ще лишається на навушники й планшет. Так працюють усі павербанки: 30 000 мА·год вказують для напруги елемента 3,7 В, а при зарядці через USB віддача нижча.',
-      'Цифровий дисплей показує залишок заряду у відсотках, тож не доводиться гадати за індикаторами. Портів три: USB-C і два USB-A. Можна підключити кілька пристроїв одразу, але при цьому потужність ділиться між портами.',
-      'Швидка зарядка 20 Вт працює через USB-C для сумісних смартфонів і планшетів. Сам павербанк заряджається через USB-C або Micro-USB. Вага близько 645 г: це павербанк для сумки чи рюкзака, не для кишені.'],
-    specNote:'Характеристики — за даними на упаковці виробника.',
-    specs:[['Ємність','30 000 мА·год (3,7 В, 111 Вт·год)'],['Номінальна ємність','18 000 мА·год (5 В / 3 А)'],['Швидка зарядка','до 20 Вт (USB-C)'],['Виходи','USB-C, 2× USB-A'],['Вхід','USB-C, Micro-USB'],['Дисплей','цифровий, рівень заряду у %'],['Вага','близько 645 г'],['Модель','Baseus PPBD30K']] },
+      'У цьому комплекті зібрано 3 павербанки Baseus ємністю по 20 000 мА·год і потужністю до 22,5 Вт. Чорний варіант розрахований під роз’єм Lightning, а інші павербанки в наборі — з USB-C, тож підходять під різні кабелі та пристрої.',
+      'Кожного павербанка вистачає орієнтовно на 2–3 повні зарядки типового смартфона залежно від ємності акумулятора та сценарію використання. Підтримка швидкої зарядки до 22,5 Вт допомагає швидше поповнювати заряд сумісних гаджетів.',
+      'Набір зручний тим, що один пристрій може лежати в рюкзаку, інший — дома на випадок відключення світла, а третій — у поїздці або у близьких.'],
+    specNote:'Характеристики вказано за даними виробника та конфігурацією набору.',
+    specs:[['Кількість у наборі','3 павербанки'],['Ємність кожного','20 000 мА·год'],['Швидка зарядка','до 22,5 Вт'],['Чорний павербанк','роз’єм Lightning'],['Інші павербанки в наборі','USB-C'],['Призначення','смартфони, планшети, навушники, гаджети']] },
+  { id:'bipow-30000', name:'Baseus Bipow 30 000 мА·год, 20 Вт', spec:'30 000 мА·год · 20 Вт · цифровий дисплей', price:1950, oldPrice:2450, img:'img/baseus-bipow-30000.png', ph:'30000',
+    desc:['Павербанк на 30 000 мА·год із зарядкою 20 Вт і цифровим дисплеєм. Вистачає орієнтовно на 3–4 повні зарядки типового смартфона, а також на планшет і навушники.','Має USB-C, два USB-A та цифровий індикатор відсотків — добре підходить для тривалих поїздок і відключень світла.'],
+    specs:[['Ємність','30 000 мА·год (3,7 В, 111 Вт·год)'],['Номінальна ємність','18 000 мА·год (5 В / 3 А)'],['Швидка зарядка','до 20 Вт (USB-C)'],['Виходи','USB-C, 2× USB-A'],['Модель','Baseus PPBD30K']] },
   { id:'bipow-20000', name:'Baseus Bipow 20 000 мА·год, 20 Вт', spec:'20 000 мА·год · 20 Вт', price:1550, oldPrice:1950, img:'img/baseus-bipow-20000.png', ph:'20000',
     desc:['Золота середина за розміром і ємністю: легший за версію на 30 000 мА·год, але все одно вистачає орієнтовно на 2–3 повні зарядки смартфона. Зарядка 20 Вт підходить для сучасних смартфонів і планшетів.','Добре лягає в сумку чи рюкзак — для щоденних поїздок, навчання або роботи поза домом.'],
     specs:[['Ємність','20 000 мА·год'],['Швидка зарядка','до 20 Вт'],['Серія','Baseus Bipow']] },
@@ -415,9 +538,37 @@ const PRODUCTS = [
 
 /* Відгуки покупців: аватар ставимо лише там, де вказано avatar */
 const REVIEWS = [
-  { name:'Олександр К.', city:'Дніпро', item:'Baseus Bipow 30 000', avatar:'img/avatar-oleksandr.png', text:'Взяв по акції на 30 000 мА·год. Дисплей зручний, чітко видно відсотки, телефон заряджає швидко. Відправили в той же день Новою Поштою.', rating:5 },
+  { name:'Олександр К.', city:'Дніпро', item:'Набір 3× 20 000', avatar:'img/avatar-oleksandr.png', text:'Взяв комплект із трьох павербанків по 20 000 мА·год. Зручно, що є і USB-C, і чорний під Lightning — вистачає і мені, і рідним.', rating:5 },
   { name:'Марина Т.', city:'Львів', item:'MagSafe 10 000', text:'Дуже зручно для iPhone — примагнітив і пішов у справах без дротів. За ціною зі знижкою взагалі топ, ще й ліхтар докинула в замовлення.', rating:5 },
   { name:'Дмитро В.', city:'Київ', item:'Baseus Bipow 20 000', text:'Оптимальний розмір для рюкзака. На пару днів спокійно вистачає, корпус міцний, нічого не люфтить. Підтвердили замовлення швидко.', rating:5 }
+];
+
+/* Повний перелік міст України для підказок за першими літерами */
+const UKRAINE_CITIES = [
+  'Авдіївка','Алмазна','Алупка','Алушта','Алчевськ','Амвросіївка','Ананьїв','Андрушівка','Антрацит','Апостолове','Армянськ','Арциз',
+  'Багачеве','Балаклія','Балта','Бар','Баранівка','Барвінкове','Батурин','Бахмач','Бахмут','Бахчисарай','Баштанка','Белз','Бердичів','Бердянськ','Берегове','Бережани','Березань','Березівка','Березне','Берестечко','Берестин','Берислав','Бершадь','Бібрка','Біла Церква','Білгород-Дністровський','Білицьке','Білогірськ','Білозерське','Білопілля','Біляївка','Благовіщенське','Бобринець','Бобровиця','Богодухів','Богуслав','Боково-Хрустальне','Болград','Болехів','Борзна','Борислав','Бориспіль','Борщів','Боярка','Бровари','Броди','Брянка','Бунге','Буринь','Бурштин','Буськ','Буча','Бучач',
+  'Валки','Вараш','Василівка','Васильків','Вашківці','Великі Мости','Верхівцеве','Верхньодніпровськ','Вижниця','Вилкове','Винники','Виноградів','Вишгород','Вишневе','Вільногірськ','Вільнянськ','Вінниця','Володимир','Волочиськ','Волноваха','Ворожба','Вуглегірськ','Вугледар',
+  'Гадяч','Гайсин','Галич','Генічеськ','Герца','Гірник','Глобине','Глухів','Глиняни','Гола Пристань','Горіхів','Горлівка','Городенка','Городище','Городня','Городок (Львівська обл.)','Городок (Хмельницька обл.)','Горохів','Гребінка','Гуляйполе',
+  'Дев’ятки','Дебальцеве','Демидівка','Деражня','Дергачі','Джанкой','Дзержинськ','Димитров','Дніпро','Дніпрорудне','Добромиль','Добропілля','Докучаєвськ','Долина','Долинська','Донецьк','Дрогобич','Дружківка','Дубно','Дубровиця','Дунаївці',
+  'Євпаторія','Єнакієве',
+  'Жашків','Жданівка','Жидачів','Житомир','Жмеринка','Жовква','Жовті Води','Звенигородка','Здолбунів','Зеленодольськ','Зіньків','Зміїв','Знаменка','Золоте','Золотоноша','Золочів','Зугрес',
+  'Івано-Франківськ','Ізмаїл','Ізюм','Ізяслав','Іловайськ','Ірпінь','Іршава','Ічня',
+  'Кагарлик','Калинівка','Калуш','Кам’янець-Подільський','Кам’янка','Кам’янка-Бузька','Кам’янка-Дніпровська','Кам’янське','Камінь-Каширський','Канів','Карлівка','Катеринопіль','Каховка','Керч','Київ','Ківерці','Кілія','Кіровоград','Кіровське','Кобеляки','Ковель','Кодима','Козятин','Коломия','Комсомольське','Конотоп','Копичинці','Корець','Коростень','Коростишів','Корсунь-Шевченківський','Корюківка','Косів','Костопіль','Костянтинівка','Краматорськ','Красилів','Красний Лиман','Красноармійськ','Красноград','Красноперекопськ','Краснопілля','Кременець','Кременчук','Кривий Ріг','Кролевець','Кропивницький','Куп’янськ','Курахове',
+  'Ладижин','Ланівці','Лебедин','Лиман','Липовець','Лисичанськ','Літин','Лозова','Лохвиця','Лубни','Луганськ','Луцьк','Львів','Любомль','Люботин',
+  'Майдан','Макіївка','Мала Виска','Малин','Марганець','Маріуполь','Мар’їнка','Мелітополь','Мена','Мерефа','Миколаїв','Миколаїв (Львівська обл.)','Миргород','Миронівка','Міусинськ','Могилів-Подільський','Молодогвардійськ','Монастириська','Монастирище','Моршин','Моспине','Мостиська','Мукачево',
+  'Надвірна','Народичі','Ніжин','Нетішин','Нікополь','Нова Каховка','Нова Одеса','Новгород-Сіверський','Новий Буг','Новий Розділ','Новодністровськ','Новомиргород','Новомосковськ','Новоолексіївка','Новопсков','Новоселиця','Новоукраїнка','Новояворівськ','Носівка',
+  'Обухів','Овруч','Одеса','Олександрія','Олександрівка','Олевськ','Олешки','Оріхів','Острог','Очаків',
+  'Павлоград','Первомайськ (Миколаївська обл.)','Первомайськ (Луганська обл.)','Первомайський','Перевальськ','Перемишляни','Перечин','Переяслав','Першотравенськ','Петрово','Петрівське','Пирятин','Підволочиськ','Підгайці','Підгородне','Погребище','Подільськ','Покров','Покровськ','Пологи','Полонне','Полтава','Помічна','Попасна','Почаїв','Привілля','Прилуки','Приморськ','Прип’ять','Пустомити','Путила','П’ятихатки',
+  'Радехів','Радивилів','Радомишль','Рахів','Рені','Рівне','Ровеньки','Рогатин','Рожище','Ромни','Рубіжне','Ржищів',
+  'Саки','Самбір','Сарни','Свалява','Сватове','Свердловськ','Світловодськ','Севастополь','Селидове','Семенівка','Середина-Буда','Синельникове','Сіверськ','Скадовськ','Сквира','Сколе','Славута','Славутич','Сміла','Снігурівка','Сніжне','Снятин','Сокаль','Сокиряни','Соледар','Соснівка','Старий Крим','Старий Самбір','Старобільськ','Старокостянтинів','Стаханов','Стебник','Сторожинець','Стрий','Судак','Суми','Суходольськ','Щастя','Щолкіне',
+  'Таврійськ','Тальне','Тараща','Татарбунари','Теплодар','Тернівка','Тернопіль','Тетіїв','Тисмениця','Тлумач','Токмак','Торецьк','Тростянець','Трускавець','Тульчин','Тячів',
+  'Угнів','Узин','Українка','Умань','Устилуг','Ужгород',
+  'Фастів','Феодосія',
+  'Харків','Харцизьк','Херсон','Хмільник','Хмельницький','Хорол','Хотин','Христинівка','Хуст','Хювей',
+  'Цюрупинськ',
+  'Часів Яр','Червоноград','Черкаси','Чернівці','Чернігів','Чигирин','Чоп','Чорнобиль','Чорноморськ','Чортків','Чугуїв',
+  'Шаргород','Шахтарськ','Шепетівка','Шостка','Шпола','Шумськ',
+  'Яготин','Ялта','Ямпіль','Яремче','Ясинувата'
 ];
 
 /* ========== ЛОГІКА ========== */
@@ -437,7 +588,7 @@ function savingAmount(p){
 }
 
 function ph(p){
-  const label = p.kind === 'light' ? '' : `<text x='100' y='140' font-family='Arial' font-weight='800' font-size='24' fill='#fff' text-anchor='middle'>${(+p.ph).toLocaleString('uk-UA')}</text><text x='100' y='164' font-family='Arial' font-size='13' fill='#C9CDF2' text-anchor='middle'>мА·год</text>`;
+  const label = p.kind === 'light' ? '' : `<text x='100' y='140' font-family='Arial' font-weight='800' font-size='22' fill='#fff' text-anchor='middle'>${p.ph}</text><text x='100' y='164' font-family='Arial' font-size='13' fill='#C9CDF2' text-anchor='middle'>мА·год</text>`;
   const body = p.kind === 'light'
     ? `<rect x='82' y='20' width='36' height='46' rx='8' fill='#F26B3A'/><rect x='70' y='60' width='60' height='170' rx='18' fill='url(#g)'/>`
     : `<rect x='45' y='20' width='110' height='220' rx='20' fill='url(#g)'/><rect x='62' y='42' width='76' height='9' rx='4.5' fill='#F26B3A'/>`;
@@ -471,9 +622,9 @@ $('#mLead').textContent = main.lead;
 $('#mPoints').innerHTML = main.points.map(t => `<li>${t}</li>`).join('');
 $('#mPrice').innerHTML =
   `<div class="price"><div class="price-row"><span class="now">${money(main.price)}</span>${main.oldPrice ? `<span class="old">${money(main.oldPrice)}</span>` : ''}</div></div>` +
-  (mainSave ? `<span class="price-sub">Ціна зі знижкою · <span>економія ${money(mainSave)}</span></span>` : `<span class="price-sub">За 1 шт</span>`);
+  (mainSave ? `<span class="price-sub">Ціна зі знижкою · <span>економія ${money(mainSave)}</span></span>` : `<span class="price-sub">За комплект</span>`);
 const mi = $('#mImg'); mi.dataset.id = main.id; mi.alt = main.name; mi.src = main.img;
-document.title = `${main.short} та інші павербанки — Solidei Shop`;
+document.title = `${main.short} та інші товари — Solidei Shop`;
 $('#aTitle').textContent = 'Про ' + main.short;
 $('#aText').innerHTML = main.desc.map(t => `<p>${t}</p>`).join('');
 $('#aSpecs').innerHTML = specsHtml(main.specs);
@@ -531,11 +682,118 @@ function renderRows(){
   }).join('');
 }
 
-/* кошик */
+/* кошик, підказки міст та анкета телефону */
 const total = () => [...cart].reduce((s,[id,q]) => s + byId(id).price * q, 0);
 const count = () => [...cart.values()].reduce((a,b) => a + b, 0);
 const dlg = $('#cart');
 let stage = 'cart'; // cart | done
+let phoneDigits = [];
+let phoneCursor = 0;
+let cityMatches = [];
+let cityActiveIdx = 0;
+
+function escapeHtml(str){
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+function getCityMatches(query){
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  return UKRAINE_CITIES.filter(city => city.toLowerCase().startsWith(q)).slice(0, 8);
+}
+function renderCitySuggestions(forceOpen = false){
+  const input = $('#cityInput');
+  const box = $('#citySuggest');
+  if (!input || !box) return;
+  const val = input.value;
+  cityMatches = getCityMatches(val);
+  if (!val.trim() || !cityMatches.length){
+    box.hidden = true;
+    box.innerHTML = '';
+    cityActiveIdx = 0;
+    return;
+  }
+  if (cityActiveIdx >= cityMatches.length) cityActiveIdx = 0;
+  box.innerHTML = cityMatches.map((city, idx) =>
+    `<button type="button" class="city-option${idx === cityActiveIdx ? ' is-active' : ''}" data-city="${escapeHtml(city)}">${escapeHtml(city)}</button>`
+  ).join('');
+  if (forceOpen || document.activeElement === input){
+    box.hidden = false;
+  }
+}
+function selectCity(cityName){
+  const input = $('#cityInput');
+  const box = $('#citySuggest');
+  if (input) input.value = cityName;
+  cityMatches = [];
+  cityActiveIdx = 0;
+  if (box){
+    box.hidden = true;
+    box.innerHTML = '';
+  }
+  const npInput = $('#orderForm')?.elements?.np;
+  if (npInput) npInput.focus();
+}
+
+function normalizeLocalDigits(raw){
+  let d = String(raw ?? '').replace(/\D/g, '');
+  if (d.startsWith('380')) d = d.slice(2);
+  else if (d.startsWith('38')) d = d.slice(2);
+  return d.slice(0, 10).split('');
+}
+function fullPhoneValue(){
+  return phoneDigits.length ? '+38' + phoneDigits.join('') : '';
+}
+function renderPhoneSlots(){
+  const slotsWrap = $('#phoneSlots');
+  const hiddenInput = $('#phoneValue');
+  if (!slotsWrap || !hiddenInput) return;
+  const isFocused = document.activeElement === $('#phoneCapture');
+  phoneCursor = Math.max(0, Math.min(phoneDigits.length, phoneCursor));
+  const activeIdx = phoneDigits.length < 10 ? phoneDigits.length : 9;
+  const groups = [3, 3, 2, 2];
+  let idx = 0;
+  let html = '';
+
+  groups.forEach((len, gIdx) => {
+    if (gIdx > 0) html += `<span class="phone-gap" aria-hidden="true"></span>`;
+    for (let i = 0; i < len; i++){
+      const digit = phoneDigits[idx] || '';
+      const isFilled = Boolean(digit);
+      const isActive = isFocused && idx === activeIdx;
+      html += `<span class="phone-slot${isFilled ? ' filled' : ''}${isActive ? ' active' : ''}" data-slot="${idx}">${digit}</span>`;
+      idx++;
+    }
+  });
+
+  slotsWrap.innerHTML = html;
+  hiddenInput.value = fullPhoneValue();
+}
+function focusPhoneInput(){
+  const cap = $('#phoneCapture');
+  if (cap) cap.focus({ preventScroll: true });
+  renderPhoneSlots();
+}
+function appendDigits(str){
+  const incoming = String(str ?? '').replace(/\D/g, '').split('');
+  if (!incoming.length) return;
+  for (const ch of incoming){
+    if (phoneDigits.length >= 10) break;
+    if (phoneDigits.length === 0 && ch === '3' && incoming[1] === '8') continue;
+    phoneDigits.push(ch);
+  }
+  phoneCursor = phoneDigits.length;
+  renderPhoneSlots();
+}
+function backspaceDigit(){
+  if (!phoneDigits.length) return;
+  phoneDigits.pop();
+  phoneCursor = phoneDigits.length;
+  renderPhoneSlots();
+}
 
 function change(id, d){
   const q = Math.max(0, (cart.get(id) || 0) + d);
@@ -564,30 +822,156 @@ function renderCart(){
   <form id="orderForm" novalidate>
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <label>Ім’я<input name="name" autocomplete="name" required></label>
-    <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" required></label>
-    <label>Місто<input name="city" autocomplete="address-level2" required></label>
-    <label>Відділення або поштомат Нової Пошти<input name="np" placeholder="Напр.: відділення №12" required></label>
-    <label>Оплата<select name="pay"><option>При отриманні</option><option>Переказ на картку</option></select></label>
+    <div>
+      <label for="phoneCapture">Телефон (10 цифр після +38)</label>
+      <div class="phone-field" id="phoneBox">
+        <span class="phone-prefix">+38</span>
+        <div class="phone-slots" id="phoneSlots"></div>
+        <input class="phone-capture" id="phoneCapture" type="tel" inputmode="numeric" autocomplete="tel-national" aria-label="10 цифр номера телефону після +38">
+        <input type="hidden" name="phone" id="phoneValue">
+      </div>
+    </div>
+    <div class="city-wrap">
+      <label for="cityInput">Місто</label>
+      <input id="cityInput" name="city" autocomplete="off" placeholder="Почніть вводити місто..." required>
+      <div class="city-suggest" id="citySuggest" role="listbox" hidden></div>
+    </div>
+    <label>Служба доставки<select name="carrier"><option value="Нова Пошта">Нова Пошта</option><option value="Укрпошта">Укрпошта</option></select></label>
+    <label>Відділення, поштомат або індекс<input name="np" placeholder="Напр.: відділення №12 або індекс" required></label>
+    <label>Оплата<select name="pay"><option>При отриманні</option></select></label>
     <label>Коментар (необов’язково)<textarea name="note"></textarea></label>
     <p class="err" id="err" role="alert"></p>
     <button class="btn block" type="submit">Підтвердити замовлення</button>
     <p class="note">Ми зателефонуємо або напишемо, щоб підтвердити замовлення перед відправкою.</p>
   </form>`;
-  const f = $('#orderForm'); for (const k in keep) if (f.elements[k]) f.elements[k].value = keep[k];
+  const f = $('#orderForm');
+  for (const k in keep){
+    if (k === 'phone') continue;
+    if (f.elements[k]) f.elements[k].value = keep[k];
+  }
+  if (keep.phone) phoneDigits = normalizeLocalDigits(keep.phone);
+  renderPhoneSlots();
+  renderCitySuggestions(false);
 }
 function readForm(){
   const f = $('#orderForm'); if (!f) return {};
-  return Object.fromEntries(new FormData(f));
+  const data = Object.fromEntries(new FormData(f));
+  data.phone = fullPhoneValue();
+  return data;
 }
 function openCart(){ stage = 'cart'; renderCart(); if (!dlg.open) dlg.showModal(); }
 
 document.addEventListener('click', e => {
+  const cityOpt = e.target.closest('.city-option');
+  if (cityOpt){
+    selectCity(cityOpt.dataset.city);
+    return;
+  }
+  if (!e.target.closest('.city-wrap')){
+    const box = $('#citySuggest');
+    if (box) box.hidden = true;
+  }
+  const box = e.target.closest('#phoneBox');
+  if (box){
+    focusPhoneInput();
+    return;
+  }
   const b = e.target.closest('[data-a]'); if (!b) return;
   const a = b.dataset.a;
   if (a === 'inc') change(b.dataset.id, 1);
   if (a === 'dec') change(b.dataset.id, -1);
   if (a === 'close') dlg.close();
 });
+
+document.addEventListener('focusin', e => {
+  if (e.target.id === 'phoneCapture'){
+    $('#phoneBox')?.classList.add('is-focused');
+    renderPhoneSlots();
+  }
+  if (e.target.id === 'cityInput'){
+    renderCitySuggestions(true);
+  }
+});
+document.addEventListener('focusout', e => {
+  if (e.target.id === 'phoneCapture'){
+    setTimeout(() => {
+      if (document.activeElement !== $('#phoneCapture')){
+        $('#phoneBox')?.classList.remove('is-focused');
+        renderPhoneSlots();
+      }
+    }, 0);
+  }
+  if (e.target.id === 'cityInput'){
+    setTimeout(() => {
+      const box = $('#citySuggest');
+      if (box && !box.contains(document.activeElement)){
+        box.hidden = true;
+      }
+    }, 120);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'cityInput' && cityMatches.length){
+    const box = $('#citySuggest');
+    if (e.key === 'ArrowDown'){
+      e.preventDefault();
+      if (box) box.hidden = false;
+      cityActiveIdx = (cityActiveIdx + 1) % cityMatches.length;
+      renderCitySuggestions(true);
+      return;
+    }
+    if (e.key === 'ArrowUp'){
+      e.preventDefault();
+      if (box) box.hidden = false;
+      cityActiveIdx = (cityActiveIdx - 1 + cityMatches.length) % cityMatches.length;
+      renderCitySuggestions(true);
+      return;
+    }
+    if (e.key === 'Enter' && box && !box.hidden){
+      e.preventDefault();
+      selectCity(cityMatches[cityActiveIdx] || cityMatches[0]);
+      return;
+    }
+    if (e.key === 'Escape' && box){
+      box.hidden = true;
+      return;
+    }
+  }
+  if (e.target.id !== 'phoneCapture') return;
+  if (e.key === 'Backspace' || e.key === 'Delete'){
+    e.preventDefault();
+    backspaceDigit();
+    return;
+  }
+  if (/^\d$/.test(e.key)){
+    e.preventDefault();
+    appendDigits(e.key);
+    return;
+  }
+  if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey){
+    e.preventDefault();
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'cityInput'){
+    cityActiveIdx = 0;
+    renderCitySuggestions(true);
+    return;
+  }
+  if (e.target.id !== 'phoneCapture') return;
+  const raw = e.target.value;
+  e.target.value = '';
+  if (raw) appendDigits(raw);
+});
+document.addEventListener('paste', e => {
+  if (e.target.id !== 'phoneCapture') return;
+  e.preventDefault();
+  const pasted = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+  phoneDigits = normalizeLocalDigits(pasted);
+  phoneCursor = phoneDigits.length;
+  renderPhoneSlots();
+});
+
 $('#mBuy').addEventListener('click', () => { if (!cart.has(main.id)) change(main.id, 1); openCart(); });
 $('#openCart').addEventListener('click', openCart);
 $('#mbarBtn').addEventListener('click', openCart);
@@ -598,7 +982,7 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 function orderText(d){
   const lines = [...cart].map(([id,q]) => `• ${byId(id).name} × ${q} = ${money(byId(id).price*q)}`);
   return ['Нове замовлення Solidei Shop', ...lines, `Разом: ${money(total())}`, '',
-    `Ім’я: ${d.name}`, `Телефон: ${d.phone}`, `Місто: ${d.city}`, `Нова Пошта: ${d.np}`, `Оплата: ${d.pay}`, d.note ? `Коментар: ${d.note}` : ''].filter(Boolean).join('\n');
+    `Ім’я: ${d.name}`, `Телефон: ${d.phone}`, `Місто: ${d.city}`, `Доставка: ${d.carrier}`, `Відділення / індекс: ${d.np}`, `Оплата: ${d.pay}`, d.note ? `Коментар: ${d.note}` : ''].filter(Boolean).join('\n');
 }
 const tgUrl = text => `https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(text)}`;
 function showDone(html){
@@ -609,11 +993,12 @@ document.addEventListener('submit', async e => {
   if (e.target.id !== 'orderForm') return;
   e.preventDefault();
   const d = readForm(), err = $('#err');
-  if (!d.name.trim() || !d.city.trim() || !d.np.trim()){ err.textContent = 'Заповніть ім’я, місто та відділення.'; return; }
-  if (d.phone.replace(/\D/g,'').length < 10){ err.textContent = 'Перевірте номер телефону.'; return; }
+  if (!d.name.trim() || !d.city.trim() || !d.np.trim()){ err.textContent = 'Заповніть ім’я, місто та відділення або індекс.'; return; }
+  if (phoneDigits.length !== 10){ err.textContent = 'Введіть усі 10 цифр номера телефону після +38.'; focusPhoneInput(); return; }
+  err.textContent = '';
   const text = orderText(d);
   const payload = { ...d, items:[...cart].map(([id,q]) => ({id, name:byId(id).name, qty:q, price:byId(id).price})), total:total(), text };
-  const done = () => { cart.clear(); sync(); };
+  const done = () => { phoneDigits = []; phoneCursor = 0; cart.clear(); sync(); };
   if (CONFIG.orderEndpoint){
     try{
       const r = await fetch(CONFIG.orderEndpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
