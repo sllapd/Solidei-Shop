@@ -1,5 +1,14 @@
 const s = (v, max) => String(v ?? '').trim().slice(0, max);
 
+function makeOrderNumber() {
+  const now = new Date();
+  const y = String(now.getFullYear()).slice(-2);
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  const rnd = Math.floor(1000 + Math.random() * 9000);
+  return `ORD-${y}${m}${day}-${rnd}`;
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'method_not_allowed' });
@@ -29,6 +38,11 @@ module.exports = async (req, res) => {
     return res.status(400).json({ ok: false, error: 'invalid' });
   }
 
+  const rawOrderNum = s(d.orderNumber, 32);
+  const orderNumber = /^[A-Za-z0-9_-]{4,32}$/.test(rawOrderNum)
+    ? rawOrderNum
+    : makeOrderNumber();
+
   let calcTotal = 0;
   const lines = items.map(i => {
     const qty = Math.min(99, Math.max(1, +i.qty || 1));
@@ -38,16 +52,18 @@ module.exports = async (req, res) => {
     return `• ${s(i.name, 100)} × ${qty} = ${sum} грн`;
   });
 
+  const carrier = s(d.carrier, 40) || 'Нова Пошта';
   const note = s(d.note, 500);
   const text = [
-    'Нове замовлення Solidei Shop',
+    `Нове замовлення ${orderNumber} — Solidei Shop`,
     ...lines,
     `Разом: ${calcTotal} грн`,
     '',
+    `Номер замовлення: ${orderNumber}`,
     `Ім’я: ${name}`,
     `Телефон: ${phone}`,
     `Місто: ${city}`,
-    `Нова Пошта: ${np}`,
+    `${carrier}: ${np}`,
     `Оплата: ${s(d.pay, 40) || 'Не вказано'}`,
     note ? `Коментар: ${note}` : ''
   ].filter(Boolean).join('\n');
@@ -71,7 +87,7 @@ module.exports = async (req, res) => {
       return res.status(502).json({ ok: false, error: data.description || 'telegram_error' });
     }
 
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, orderNumber });
   } catch (err) {
     return res.status(500).json({ ok: false, error: err.message || 'fetch_failed' });
   }
