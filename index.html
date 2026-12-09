@@ -238,36 +238,28 @@ textarea{resize:vertical;min-height:64px}
   top:calc(100% + 4px);
   z-index:30;
   background:var(--white);
-  border:1.5px solid var(--navy);
-  border-radius:12px;
-  box-shadow:0 16px 32px -12px rgba(23,27,77,.28);
-  max-height:220px;
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  box-shadow:0 12px 24px -10px rgba(23,27,77,.2);
+  max-height:200px;
   overflow-y:auto;
   padding:4px;
 }
 .city-option{
+  display:block;
   width:100%;
   border:0;
   background:transparent;
   text-align:left;
-  padding:9px 12px;
+  padding:8px 12px;
   border-radius:8px;
   font-size:15px;
   font-weight:500;
   color:var(--ink);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
 }
 .city-option:hover,.city-option.is-active{
-  background:var(--sale-bg);
+  background:var(--tint);
   color:var(--navy-ink);
-}
-.city-option mark{
-  background:transparent;
-  color:var(--orange);
-  font-weight:800;
 }
 
 /* анкета телефону з фіксованим +38 та підкресленнями */
@@ -547,7 +539,7 @@ const REVIEWS = [
   { name:'Дмитро В.', city:'Київ', item:'Baseus Bipow 20 000', text:'Оптимальний розмір для рюкзака. На пару днів спокійно вистачає, корпус міцний, нічого не люфтить. Підтвердили замовлення швидко.', rating:5 }
 ];
 
-/* Повний перелік міст України для підказок при введенні */
+/* Повний перелік міст України для підказок за першими літерами */
 const UKRAINE_CITIES = [
   'Авдіївка','Алмазна','Алупка','Алушта','Алчевськ','Амвросіївка','Ананьїв','Андрушівка','Антрацит','Апостолове','Армянськ','Арциз',
   'Багачеве','Балаклія','Балта','Бар','Баранівка','Барвінкове','Батурин','Бахмач','Бахмут','Бахчисарай','Баштанка','Белз','Бердичів','Бердянськ','Берегове','Бережани','Березань','Березівка','Березне','Берестечко','Берестин','Берислав','Бершадь','Бібрка','Біла Церква','Білгород-Дністровський','Білицьке','Білогірськ','Білозерське','Білопілля','Біляївка','Благовіщенське','Бобринець','Бобровиця','Богодухів','Богуслав','Боково-Хрустальне','Болград','Болехів','Борзна','Борислав','Бориспіль','Борщів','Боярка','Бровари','Броди','Брянка','Бунге','Буринь','Бурштин','Буськ','Буча','Бучач',
@@ -703,27 +695,10 @@ function escapeHtml(str){
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 }
-function highlightCity(cityName, query){
-  const q = query.trim();
-  if (!q) return escapeHtml(cityName);
-  const lowerCity = cityName.toLowerCase();
-  const lowerQ = q.toLowerCase();
-  const startIdx = lowerCity.indexOf(lowerQ);
-  if (startIdx === -1) return escapeHtml(cityName);
-  const endIdx = startIdx + q.length;
-  return `${escapeHtml(cityName.slice(0, startIdx))}<mark>${escapeHtml(cityName.slice(startIdx, endIdx))}</mark>${escapeHtml(cityName.slice(endIdx))}`;
-}
 function getCityMatches(query){
   const q = query.trim().toLowerCase();
   if (!q) return [];
-  const starts = [];
-  const includes = [];
-  for (const city of UKRAINE_CITIES){
-    const lc = city.toLowerCase();
-    if (lc.startsWith(q)) starts.push(city);
-    else if (lc.includes(q)) includes.push(city);
-  }
-  return [...starts, ...includes].slice(0, 8);
+  return UKRAINE_CITIES.filter(city => city.toLowerCase().startsWith(q)).slice(0, 8);
 }
 function renderCitySuggestions(forceOpen = false){
   const input = $('#cityInput');
@@ -739,7 +714,7 @@ function renderCitySuggestions(forceOpen = false){
   }
   if (cityActiveIdx >= cityMatches.length) cityActiveIdx = 0;
   box.innerHTML = cityMatches.map((city, idx) =>
-    `<button type="button" class="city-option${idx === cityActiveIdx ? ' is-active' : ''}" data-city="${escapeHtml(city)}" data-idx="${idx}">${highlightCity(city, val)}</button>`
+    `<button type="button" class="city-option${idx === cityActiveIdx ? ' is-active' : ''}" data-city="${escapeHtml(city)}">${escapeHtml(city)}</button>`
   ).join('');
   if (forceOpen || document.activeElement === input){
     box.hidden = false;
