@@ -229,6 +229,47 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);border:1.5px 
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px var(--tint)}
 textarea{resize:vertical;min-height:64px}
 
+/* підказки міст України */
+.city-wrap{position:relative}
+.city-suggest{
+  position:absolute;
+  left:0;
+  right:0;
+  top:calc(100% + 4px);
+  z-index:30;
+  background:var(--white);
+  border:1.5px solid var(--navy);
+  border-radius:12px;
+  box-shadow:0 16px 32px -12px rgba(23,27,77,.28);
+  max-height:220px;
+  overflow-y:auto;
+  padding:4px;
+}
+.city-option{
+  width:100%;
+  border:0;
+  background:transparent;
+  text-align:left;
+  padding:9px 12px;
+  border-radius:8px;
+  font-size:15px;
+  font-weight:500;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.city-option:hover,.city-option.is-active{
+  background:var(--sale-bg);
+  color:var(--navy-ink);
+}
+.city-option mark{
+  background:transparent;
+  color:var(--orange);
+  font-weight:800;
+}
+
 /* анкета телефону з фіксованим +38 та підкресленнями */
 .phone-field{
   display:flex;
@@ -506,6 +547,34 @@ const REVIEWS = [
   { name:'Дмитро В.', city:'Київ', item:'Baseus Bipow 20 000', text:'Оптимальний розмір для рюкзака. На пару днів спокійно вистачає, корпус міцний, нічого не люфтить. Підтвердили замовлення швидко.', rating:5 }
 ];
 
+/* Повний перелік міст України для підказок при введенні */
+const UKRAINE_CITIES = [
+  'Авдіївка','Алмазна','Алупка','Алушта','Алчевськ','Амвросіївка','Ананьїв','Андрушівка','Антрацит','Апостолове','Армянськ','Арциз',
+  'Багачеве','Балаклія','Балта','Бар','Баранівка','Барвінкове','Батурин','Бахмач','Бахмут','Бахчисарай','Баштанка','Белз','Бердичів','Бердянськ','Берегове','Бережани','Березань','Березівка','Березне','Берестечко','Берестин','Берислав','Бершадь','Бібрка','Біла Церква','Білгород-Дністровський','Білицьке','Білогірськ','Білозерське','Білопілля','Біляївка','Благовіщенське','Бобринець','Бобровиця','Богодухів','Богуслав','Боково-Хрустальне','Болград','Болехів','Борзна','Борислав','Бориспіль','Борщів','Боярка','Бровари','Броди','Брянка','Бунге','Буринь','Бурштин','Буськ','Буча','Бучач',
+  'Валки','Вараш','Василівка','Васильків','Вашківці','Великі Мости','Верхівцеве','Верхньодніпровськ','Вижниця','Вилкове','Винники','Виноградів','Вишгород','Вишневе','Вільногірськ','Вільнянськ','Вінниця','Володимир','Волочиськ','Волноваха','Ворожба','Вуглегірськ','Вугледар',
+  'Гадяч','Гайсин','Галич','Генічеськ','Герца','Гірник','Глобине','Глухів','Глиняни','Гола Пристань','Горіхів','Горлівка','Городенка','Городище','Городня','Городок (Львівська обл.)','Городок (Хмельницька обл.)','Горохів','Гребінка','Гуляйполе',
+  'Дев’ятки','Дебальцеве','Демидівка','Деражня','Дергачі','Джанкой','Дзержинськ','Димитров','Дніпро','Дніпрорудне','Добромиль','Добропілля','Докучаєвськ','Долина','Долинська','Донецьк','Дрогобич','Дружківка','Дубно','Дубровиця','Дунаївці',
+  'Євпаторія','Єнакієве',
+  'Жашків','Жданівка','Жидачів','Житомир','Жмеринка','Жовква','Жовті Води','Звенигородка','Здолбунів','Зеленодольськ','Зіньків','Зміїв','Знаменка','Золоте','Золотоноша','Золочів','Зугрес',
+  'Івано-Франківськ','Ізмаїл','Ізюм','Ізяслав','Іловайськ','Ірпінь','Іршава','Ічня',
+  'Кагарлик','Калинівка','Калуш','Кам’янець-Подільський','Кам’янка','Кам’янка-Бузька','Кам’янка-Дніпровська','Кам’янське','Камінь-Каширський','Канів','Карлівка','Катеринопіль','Каховка','Керч','Київ','Ківерці','Кілія','Кіровоград','Кіровське','Кобеляки','Ковель','Кодима','Козятин','Коломия','Комсомольське','Конотоп','Копичинці','Корець','Коростень','Коростишів','Корсунь-Шевченківський','Корюківка','Косів','Костопіль','Костянтинівка','Краматорськ','Красилів','Красний Лиман','Красноармійськ','Красноград','Красноперекопськ','Краснопілля','Кременець','Кременчук','Кривий Ріг','Кролевець','Кропивницький','Куп’янськ','Курахове',
+  'Ладижин','Ланівці','Лебедин','Лиман','Липовець','Лисичанськ','Літин','Лозова','Лохвиця','Лубни','Луганськ','Луцьк','Львів','Любомль','Люботин',
+  'Майдан','Макіївка','Мала Виска','Малин','Марганець','Маріуполь','Мар’їнка','Мелітополь','Мена','Мерефа','Миколаїв','Миколаїв (Львівська обл.)','Миргород','Миронівка','Міусинськ','Могилів-Подільський','Молодогвардійськ','Монастириська','Монастирище','Моршин','Моспине','Мостиська','Мукачево',
+  'Надвірна','Народичі','Ніжин','Нетішин','Нікополь','Нова Каховка','Нова Одеса','Новгород-Сіверський','Новий Буг','Новий Розділ','Новодністровськ','Новомиргород','Новомосковськ','Новоолексіївка','Новопсков','Новоселиця','Новоукраїнка','Новояворівськ','Носівка',
+  'Обухів','Овруч','Одеса','Олександрія','Олександрівка','Олевськ','Олешки','Оріхів','Острог','Очаків',
+  'Павлоград','Первомайськ (Миколаївська обл.)','Первомайськ (Луганська обл.)','Первомайський','Перевальськ','Перемишляни','Перечин','Переяслав','Першотравенськ','Петрово','Петрівське','Пирятин','Підволочиськ','Підгайці','Підгородне','Погребище','Подільськ','Покров','Покровськ','Пологи','Полонне','Полтава','Помічна','Попасна','Почаїв','Привілля','Прилуки','Приморськ','Прип’ять','Пустомити','Путила','П’ятихатки',
+  'Радехів','Радивилів','Радомишль','Рахів','Рені','Рівне','Ровеньки','Рогатин','Рожище','Ромни','Рубіжне','Ржищів',
+  'Саки','Самбір','Сарни','Свалява','Сватове','Свердловськ','Світловодськ','Севастополь','Селидове','Семенівка','Середина-Буда','Синельникове','Сіверськ','Скадовськ','Сквира','Сколе','Славута','Славутич','Сміла','Снігурівка','Сніжне','Снятин','Сокаль','Сокиряни','Соледар','Соснівка','Старий Крим','Старий Самбір','Старобільськ','Старокостянтинів','Стаханов','Стебник','Сторожинець','Стрий','Судак','Суми','Суходольськ','Щастя','Щолкіне',
+  'Таврійськ','Тальне','Тараща','Татарбунари','Теплодар','Тернівка','Тернопіль','Тетіїв','Тисмениця','Тлумач','Токмак','Торецьк','Тростянець','Трускавець','Тульчин','Тячів',
+  'Угнів','Узин','Українка','Умань','Устилуг','Ужгород',
+  'Фастів','Феодосія',
+  'Харків','Харцизьк','Херсон','Хмільник','Хмельницький','Хорол','Хотин','Христинівка','Хуст','Хювей',
+  'Цюрупинськ',
+  'Часів Яр','Червоноград','Черкаси','Чернівці','Чернігів','Чигирин','Чоп','Чорнобиль','Чорноморськ','Чортків','Чугуїв',
+  'Шаргород','Шахтарськ','Шепетівка','Шостка','Шпола','Шумськ',
+  'Яготин','Ялта','Ямпіль','Яремче','Ясинувата'
+];
+
 /* ========== ЛОГІКА ========== */
 const $ = (s, r=document) => r.querySelector(s);
 const money = n => new Intl.NumberFormat('uk-UA').format(n) + ' ₴';
@@ -617,13 +686,78 @@ function renderRows(){
   }).join('');
 }
 
-/* кошик і анкета телефону */
+/* кошик, підказки міст та анкета телефону */
 const total = () => [...cart].reduce((s,[id,q]) => s + byId(id).price * q, 0);
 const count = () => [...cart.values()].reduce((a,b) => a + b, 0);
 const dlg = $('#cart');
 let stage = 'cart'; // cart | done
 let phoneDigits = [];
 let phoneCursor = 0;
+let cityMatches = [];
+let cityActiveIdx = 0;
+
+function escapeHtml(str){
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+function highlightCity(cityName, query){
+  const q = query.trim();
+  if (!q) return escapeHtml(cityName);
+  const lowerCity = cityName.toLowerCase();
+  const lowerQ = q.toLowerCase();
+  const startIdx = lowerCity.indexOf(lowerQ);
+  if (startIdx === -1) return escapeHtml(cityName);
+  const endIdx = startIdx + q.length;
+  return `${escapeHtml(cityName.slice(0, startIdx))}<mark>${escapeHtml(cityName.slice(startIdx, endIdx))}</mark>${escapeHtml(cityName.slice(endIdx))}`;
+}
+function getCityMatches(query){
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const starts = [];
+  const includes = [];
+  for (const city of UKRAINE_CITIES){
+    const lc = city.toLowerCase();
+    if (lc.startsWith(q)) starts.push(city);
+    else if (lc.includes(q)) includes.push(city);
+  }
+  return [...starts, ...includes].slice(0, 8);
+}
+function renderCitySuggestions(forceOpen = false){
+  const input = $('#cityInput');
+  const box = $('#citySuggest');
+  if (!input || !box) return;
+  const val = input.value;
+  cityMatches = getCityMatches(val);
+  if (!val.trim() || !cityMatches.length){
+    box.hidden = true;
+    box.innerHTML = '';
+    cityActiveIdx = 0;
+    return;
+  }
+  if (cityActiveIdx >= cityMatches.length) cityActiveIdx = 0;
+  box.innerHTML = cityMatches.map((city, idx) =>
+    `<button type="button" class="city-option${idx === cityActiveIdx ? ' is-active' : ''}" data-city="${escapeHtml(city)}" data-idx="${idx}">${highlightCity(city, val)}</button>`
+  ).join('');
+  if (forceOpen || document.activeElement === input){
+    box.hidden = false;
+  }
+}
+function selectCity(cityName){
+  const input = $('#cityInput');
+  const box = $('#citySuggest');
+  if (input) input.value = cityName;
+  cityMatches = [];
+  cityActiveIdx = 0;
+  if (box){
+    box.hidden = true;
+    box.innerHTML = '';
+  }
+  const npInput = $('#orderForm')?.elements?.np;
+  if (npInput) npInput.focus();
+}
 
 function normalizeLocalDigits(raw){
   let d = String(raw ?? '').replace(/\D/g, '');
@@ -669,7 +803,6 @@ function appendDigits(str){
   if (!incoming.length) return;
   for (const ch of incoming){
     if (phoneDigits.length >= 10) break;
-    // якщо користувач у першу комірку вводить "380..." або "0..." — обробляємо коректно
     if (phoneDigits.length === 0 && ch === '3' && incoming[1] === '8') continue;
     phoneDigits.push(ch);
   }
@@ -719,7 +852,11 @@ function renderCart(){
         <input type="hidden" name="phone" id="phoneValue">
       </div>
     </div>
-    <label>Місто<input name="city" autocomplete="address-level2" required></label>
+    <div class="city-wrap">
+      <label for="cityInput">Місто</label>
+      <input id="cityInput" name="city" autocomplete="off" placeholder="Почніть вводити місто..." required>
+      <div class="city-suggest" id="citySuggest" role="listbox" hidden></div>
+    </div>
     <label>Відділення або поштомат Нової Пошти<input name="np" placeholder="Напр.: відділення №12" required></label>
     <label>Оплата<select name="pay"><option>При отриманні</option><option>Переказ на картку</option></select></label>
     <label>Коментар (необов’язково)<textarea name="note"></textarea></label>
@@ -734,6 +871,7 @@ function renderCart(){
   }
   if (keep.phone) phoneDigits = normalizeLocalDigits(keep.phone);
   renderPhoneSlots();
+  renderCitySuggestions(false);
 }
 function readForm(){
   const f = $('#orderForm'); if (!f) return {};
@@ -744,6 +882,15 @@ function readForm(){
 function openCart(){ stage = 'cart'; renderCart(); if (!dlg.open) dlg.showModal(); }
 
 document.addEventListener('click', e => {
+  const cityOpt = e.target.closest('.city-option');
+  if (cityOpt){
+    selectCity(cityOpt.dataset.city);
+    return;
+  }
+  if (!e.target.closest('.city-wrap')){
+    const box = $('#citySuggest');
+    if (box) box.hidden = true;
+  }
   const box = e.target.closest('#phoneBox');
   if (box){
     focusPhoneInput();
@@ -761,6 +908,9 @@ document.addEventListener('focusin', e => {
     $('#phoneBox')?.classList.add('is-focused');
     renderPhoneSlots();
   }
+  if (e.target.id === 'cityInput'){
+    renderCitySuggestions(true);
+  }
 });
 document.addEventListener('focusout', e => {
   if (e.target.id === 'phoneCapture'){
@@ -771,8 +921,42 @@ document.addEventListener('focusout', e => {
       }
     }, 0);
   }
+  if (e.target.id === 'cityInput'){
+    setTimeout(() => {
+      const box = $('#citySuggest');
+      if (box && !box.contains(document.activeElement)){
+        box.hidden = true;
+      }
+    }, 120);
+  }
 });
 document.addEventListener('keydown', e => {
+  if (e.target.id === 'cityInput' && cityMatches.length){
+    const box = $('#citySuggest');
+    if (e.key === 'ArrowDown'){
+      e.preventDefault();
+      if (box) box.hidden = false;
+      cityActiveIdx = (cityActiveIdx + 1) % cityMatches.length;
+      renderCitySuggestions(true);
+      return;
+    }
+    if (e.key === 'ArrowUp'){
+      e.preventDefault();
+      if (box) box.hidden = false;
+      cityActiveIdx = (cityActiveIdx - 1 + cityMatches.length) % cityMatches.length;
+      renderCitySuggestions(true);
+      return;
+    }
+    if (e.key === 'Enter' && box && !box.hidden){
+      e.preventDefault();
+      selectCity(cityMatches[cityActiveIdx] || cityMatches[0]);
+      return;
+    }
+    if (e.key === 'Escape' && box){
+      box.hidden = true;
+      return;
+    }
+  }
   if (e.target.id !== 'phoneCapture') return;
   if (e.key === 'Backspace' || e.key === 'Delete'){
     e.preventDefault();
@@ -789,6 +973,11 @@ document.addEventListener('keydown', e => {
   }
 });
 document.addEventListener('input', e => {
+  if (e.target.id === 'cityInput'){
+    cityActiveIdx = 0;
+    renderCitySuggestions(true);
+    return;
+  }
   if (e.target.id !== 'phoneCapture') return;
   const raw = e.target.value;
   e.target.value = '';
