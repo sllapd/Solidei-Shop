@@ -228,6 +228,85 @@ label{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:var(--muted)}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;width:100%}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px var(--tint)}
 textarea{resize:vertical;min-height:64px}
+
+/* анкета телефону з фіксованим +38 та підкресленнями */
+.phone-field{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  background:#fff;
+  cursor:text;
+  transition:border-color .15s,box-shadow .15s;
+}
+.phone-field.is-focused{
+  border-color:var(--navy);
+  box-shadow:0 0 0 3px var(--tint);
+}
+.phone-prefix{
+  flex:none;
+  font-size:16px;
+  font-weight:800;
+  color:var(--navy-ink);
+  letter-spacing:.02em;
+  user-select:none;
+  padding-right:8px;
+  border-right:1.5px solid var(--line);
+}
+.phone-slots{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  flex:1;
+}
+.phone-slot{
+  position:relative;
+  width:18px;
+  height:26px;
+  display:grid;
+  place-items:center;
+  font-size:17px;
+  font-weight:700;
+  color:var(--navy-ink);
+  border-bottom:2px solid #B9C0D8;
+  transition:border-color .15s,color .15s;
+}
+.phone-slot.filled{
+  border-bottom-color:var(--navy);
+}
+.phone-slot.active{
+  border-bottom-color:var(--orange);
+}
+.phone-slot.active::after{
+  content:"";
+  position:absolute;
+  bottom:3px;
+  width:10px;
+  height:2px;
+  background:var(--orange);
+  animation:blink 1s infinite;
+}
+.phone-slot.filled.active::after{
+  display:none;
+}
+.phone-gap{
+  width:6px;
+  flex:none;
+}
+.phone-capture{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+  width:1px;
+  height:1px;
+  border:0;
+  padding:0;
+}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
 .note{font-size:13px;color:var(--muted);margin:0}
 .err{color:#B3261E;font-size:14px;margin:0;min-height:1em}
 .empty,.done{text-align:center;padding:48px 8px;color:var(--muted)}
@@ -255,10 +334,17 @@ textarea{resize:vertical;min-height:64px}
   .mobilebar.on{display:block}
   body{padding-bottom:0}
 }
+@media(max-width:420px){
+  .phone-field{gap:7px;padding:10px 9px}
+  .phone-prefix{font-size:15px;padding-right:6px}
+  .phone-slots{gap:3px}
+  .phone-slot{width:15px;height:24px;font-size:15px}
+  .phone-gap{width:4px}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   dialog[open]{animation:none}
-  .btn,.stage img,.row,.add,.cartbtn{transition:none}
+  .btn,.stage img,.row,.add,.cartbtn,.phone-slot.active::after{transition:none;animation:none}
 }
 </style>
 </head>
@@ -531,11 +617,71 @@ function renderRows(){
   }).join('');
 }
 
-/* кошик */
+/* кошик і анкета телефону */
 const total = () => [...cart].reduce((s,[id,q]) => s + byId(id).price * q, 0);
 const count = () => [...cart.values()].reduce((a,b) => a + b, 0);
 const dlg = $('#cart');
 let stage = 'cart'; // cart | done
+let phoneDigits = [];
+let phoneCursor = 0;
+
+function normalizeLocalDigits(raw){
+  let d = String(raw ?? '').replace(/\D/g, '');
+  if (d.startsWith('380')) d = d.slice(2);
+  else if (d.startsWith('38')) d = d.slice(2);
+  return d.slice(0, 10).split('');
+}
+function fullPhoneValue(){
+  return phoneDigits.length ? '+38' + phoneDigits.join('') : '';
+}
+function renderPhoneSlots(){
+  const slotsWrap = $('#phoneSlots');
+  const hiddenInput = $('#phoneValue');
+  if (!slotsWrap || !hiddenInput) return;
+  const isFocused = document.activeElement === $('#phoneCapture');
+  phoneCursor = Math.max(0, Math.min(phoneDigits.length, phoneCursor));
+  const activeIdx = phoneDigits.length < 10 ? phoneDigits.length : 9;
+  const groups = [3, 3, 2, 2];
+  let idx = 0;
+  let html = '';
+
+  groups.forEach((len, gIdx) => {
+    if (gIdx > 0) html += `<span class="phone-gap" aria-hidden="true"></span>`;
+    for (let i = 0; i < len; i++){
+      const digit = phoneDigits[idx] || '';
+      const isFilled = Boolean(digit);
+      const isActive = isFocused && idx === activeIdx;
+      html += `<span class="phone-slot${isFilled ? ' filled' : ''}${isActive ? ' active' : ''}" data-slot="${idx}">${digit}</span>`;
+      idx++;
+    }
+  });
+
+  slotsWrap.innerHTML = html;
+  hiddenInput.value = fullPhoneValue();
+}
+function focusPhoneInput(){
+  const cap = $('#phoneCapture');
+  if (cap) cap.focus({ preventScroll: true });
+  renderPhoneSlots();
+}
+function appendDigits(str){
+  const incoming = String(str ?? '').replace(/\D/g, '').split('');
+  if (!incoming.length) return;
+  for (const ch of incoming){
+    if (phoneDigits.length >= 10) break;
+    // якщо користувач у першу комірку вводить "380..." або "0..." — обробляємо коректно
+    if (phoneDigits.length === 0 && ch === '3' && incoming[1] === '8') continue;
+    phoneDigits.push(ch);
+  }
+  phoneCursor = phoneDigits.length;
+  renderPhoneSlots();
+}
+function backspaceDigit(){
+  if (!phoneDigits.length) return;
+  phoneDigits.pop();
+  phoneCursor = phoneDigits.length;
+  renderPhoneSlots();
+}
 
 function change(id, d){
   const q = Math.max(0, (cart.get(id) || 0) + d);
@@ -564,7 +710,15 @@ function renderCart(){
   <form id="orderForm" novalidate>
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <label>Ім’я<input name="name" autocomplete="name" required></label>
-    <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" required></label>
+    <div>
+      <label for="phoneCapture">Телефон (10 цифр після +38)</label>
+      <div class="phone-field" id="phoneBox">
+        <span class="phone-prefix">+38</span>
+        <div class="phone-slots" id="phoneSlots"></div>
+        <input class="phone-capture" id="phoneCapture" type="tel" inputmode="numeric" autocomplete="tel-national" aria-label="10 цифр номера телефону після +38">
+        <input type="hidden" name="phone" id="phoneValue">
+      </div>
+    </div>
     <label>Місто<input name="city" autocomplete="address-level2" required></label>
     <label>Відділення або поштомат Нової Пошти<input name="np" placeholder="Напр.: відділення №12" required></label>
     <label>Оплата<select name="pay"><option>При отриманні</option><option>Переказ на картку</option></select></label>
@@ -573,21 +727,82 @@ function renderCart(){
     <button class="btn block" type="submit">Підтвердити замовлення</button>
     <p class="note">Ми зателефонуємо або напишемо, щоб підтвердити замовлення перед відправкою.</p>
   </form>`;
-  const f = $('#orderForm'); for (const k in keep) if (f.elements[k]) f.elements[k].value = keep[k];
+  const f = $('#orderForm');
+  for (const k in keep){
+    if (k === 'phone') continue;
+    if (f.elements[k]) f.elements[k].value = keep[k];
+  }
+  if (keep.phone) phoneDigits = normalizeLocalDigits(keep.phone);
+  renderPhoneSlots();
 }
 function readForm(){
   const f = $('#orderForm'); if (!f) return {};
-  return Object.fromEntries(new FormData(f));
+  const data = Object.fromEntries(new FormData(f));
+  data.phone = fullPhoneValue();
+  return data;
 }
 function openCart(){ stage = 'cart'; renderCart(); if (!dlg.open) dlg.showModal(); }
 
 document.addEventListener('click', e => {
+  const box = e.target.closest('#phoneBox');
+  if (box){
+    focusPhoneInput();
+    return;
+  }
   const b = e.target.closest('[data-a]'); if (!b) return;
   const a = b.dataset.a;
   if (a === 'inc') change(b.dataset.id, 1);
   if (a === 'dec') change(b.dataset.id, -1);
   if (a === 'close') dlg.close();
 });
+
+document.addEventListener('focusin', e => {
+  if (e.target.id === 'phoneCapture'){
+    $('#phoneBox')?.classList.add('is-focused');
+    renderPhoneSlots();
+  }
+});
+document.addEventListener('focusout', e => {
+  if (e.target.id === 'phoneCapture'){
+    setTimeout(() => {
+      if (document.activeElement !== $('#phoneCapture')){
+        $('#phoneBox')?.classList.remove('is-focused');
+        renderPhoneSlots();
+      }
+    }, 0);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.id !== 'phoneCapture') return;
+  if (e.key === 'Backspace' || e.key === 'Delete'){
+    e.preventDefault();
+    backspaceDigit();
+    return;
+  }
+  if (/^\d$/.test(e.key)){
+    e.preventDefault();
+    appendDigits(e.key);
+    return;
+  }
+  if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey){
+    e.preventDefault();
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'phoneCapture') return;
+  const raw = e.target.value;
+  e.target.value = '';
+  if (raw) appendDigits(raw);
+});
+document.addEventListener('paste', e => {
+  if (e.target.id !== 'phoneCapture') return;
+  e.preventDefault();
+  const pasted = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+  phoneDigits = normalizeLocalDigits(pasted);
+  phoneCursor = phoneDigits.length;
+  renderPhoneSlots();
+});
+
 $('#mBuy').addEventListener('click', () => { if (!cart.has(main.id)) change(main.id, 1); openCart(); });
 $('#openCart').addEventListener('click', openCart);
 $('#mbarBtn').addEventListener('click', openCart);
@@ -610,10 +825,11 @@ document.addEventListener('submit', async e => {
   e.preventDefault();
   const d = readForm(), err = $('#err');
   if (!d.name.trim() || !d.city.trim() || !d.np.trim()){ err.textContent = 'Заповніть ім’я, місто та відділення.'; return; }
-  if (d.phone.replace(/\D/g,'').length < 10){ err.textContent = 'Перевірте номер телефону.'; return; }
+  if (phoneDigits.length !== 10){ err.textContent = 'Введіть усі 10 цифр номера телефону після +38.'; focusPhoneInput(); return; }
+  err.textContent = '';
   const text = orderText(d);
   const payload = { ...d, items:[...cart].map(([id,q]) => ({id, name:byId(id).name, qty:q, price:byId(id).price})), total:total(), text };
-  const done = () => { cart.clear(); sync(); };
+  const done = () => { phoneDigits = []; phoneCursor = 0; cart.clear(); sync(); };
   if (CONFIG.orderEndpoint){
     try{
       const r = await fetch(CONFIG.orderEndpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
